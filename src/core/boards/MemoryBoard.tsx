@@ -6,7 +6,7 @@ import { fr } from '../strings.fr';
 export interface MemoryProblem {
   prompt: string;
   /** Two cards share the same `pair` id. */
-  cards: { pair: string; label: string }[];
+  cards: { pair: string; label: string; image?: string }[];
 }
 
 /** Generic memory game: flip two cards, matching pairs stay up. */
@@ -52,7 +52,7 @@ export function MemoryBoard({ problem, bus }: BoardProps<MemoryProblem>) {
               className={`mcard ${up ? 'up' : ''} ${matched.includes(c.pair) ? 'ok' : ''}`}
               onClick={() => flip(i)}
             >
-              {up ? c.label : '❓'}
+              {up ? c.image ? <img className="pic" src={c.image} alt={c.label} draggable={false} /> : c.label : '❓'}
             </button>
           );
         })}

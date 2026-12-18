@@ -196,3 +196,11 @@ header h2 { font-size: clamp(1rem, 3svh, 1.4rem); }
 .dot.on { background: var(--chalk-yellow); border-color: var(--chalk-yellow); }
 .eq.wrong { color: #ff8787; }
 .message.wrong { color: #ff6b6b; font-weight: bold; }
+
+/* pictures used as tiles, options or cards */
+.pic { display: block; max-width: 100%; height: clamp(3rem, 10vh, 6rem); object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+.choice .pic { height: clamp(4rem, 14vh, 8rem); }
+.bin-item .pic { height: clamp(2rem, 6vh, 3.5rem); }
+.mcard .pic { height: clamp(2.5rem, 11vh, 6rem); margin: 0 auto; }
+.mystery { animation: reveal 8s linear forwards; }
+@keyframes reveal { from { filter: blur(24px); } to { filter: blur(0); } }

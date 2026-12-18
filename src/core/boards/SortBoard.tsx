@@ -10,7 +10,8 @@ export interface SortProblem {
   prompt: string;
   bins: { id: string; label: string }[];
   /** Each item belongs to the bin with the id `bin`. */
-  items: { label: string; bin: string }[];
+  /** image (URL) is shown instead of the label when present; the label is then the accessible name. */
+  items: { label: string; bin: string; image?: string }[];
 }
 
 /** Generic "drag each item into the right box" board. */
@@ -47,7 +48,7 @@ export function SortBoard({ problem, bus }: BoardProps<SortProblem>) {
               {items.map((it, i) =>
                 placed[i] && it.bin === b.id ? (
                   <span key={i} className="bin-item">
-                    {it.label}
+                    {it.image ? <img className="pic" src={it.image} alt={it.label} draggable={false} /> : it.label}
                   </span>
                 ) : null,
               )}
@@ -59,7 +60,7 @@ export function SortBoard({ problem, bus }: BoardProps<SortProblem>) {
         {items.map((it, i) =>
           placed[i] ? null : (
             <Tile key={i} id={String(i)} drag={drag} begin={begin}>
-              {it.label}
+              {it.image ? <img className="pic" src={it.image} alt={it.label} draggable={false} /> : it.label}
             </Tile>
           ),
         )}

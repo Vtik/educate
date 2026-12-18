@@ -1,7 +1,8 @@
 import type { Exercise } from './exercise';
 import { clock, oddOneOut } from '../exercises/choiceGames';
-import { ALL_WORDS } from '../data/words';
-import { determiner, fillSentence, letterCount, matchImage, oddWord, rhyme, sentenceOrder, wordCategory } from '../exercises/wordGames';
+import {
+  determiner, fillSentence, HAS_IMAGES, letterCount, matchImage, memoryImages, mysteryWord, oddImage, oddWord, rhyme, sentenceOrder, sortImages, wordCategory,
+} from '../exercises/wordGames';
 import { memory } from '../exercises/memory';
 import {
   calendar, cents, euroCents, hundredsTensUnits, lengths, monthsOrder, splitNumber, timeUnits, unitChoice, weekDays,
@@ -60,10 +61,11 @@ export const exercises: Exercise<any>[] = [
   sentenceOrder,
   wordCategory,
   letterCount,
-  ...(ALL_WORDS.some((w) => w.image) ? [matchImage] : []), // only once images exist in data/images
+  ...(HAS_IMAGES ? [matchImage] : []), // picture games: only once images exist in data/images
   // logic
   memory,
   oddOneOut,
   oddWord,
+  ...(HAS_IMAGES ? [memoryImages, oddImage, sortImages, mysteryWord] : []),
   colorsShapes,
 ];

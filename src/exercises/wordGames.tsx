@@ -1,4 +1,6 @@
-import type { Difficulty } from '../core/exercise';
+import { MemoryBoard, type MemoryProblem } from '../core/boards/MemoryBoard';
+import type { ChoiceProblem } from '../core/boards/ChoiceBoard';
+import type { Difficulty, Exercise } from '../core/exercise';
 import { int, pick, sample, shuffle } from '../core/random';
 import { ALL_WORDS, blank, type WordEntry } from '../data/words';
 import { choice, withOptions } from './choiceGames';
@@ -84,4 +86,63 @@ export const rhyme = choice('rhyme', 'Les rimes', '🎵', 'letters', (d) => {
   const [target, same] = sample(group, 2);
   const others = sample(RHYME_GROUPS.filter((g) => g !== group), WRONG[d] - 1).map((g) => pick(g).word);
   return withOptions(`Quel mot rime avec « ${target.word} » ?`, same.word, others);
+});
+
+// ---- Games with pictures (need data/images; registered only when there are enough pictures) ----
+
+const IMAGED = ALL_WORDS.filter((w) => w.image);
+export const HAS_IMAGES = IMAGED.length >= 12;
+
+/** A choice problem whose options are the pictures of the given words (shuffled); `right` is the answer. */
+const pictureOptions = (prompt: string, right: WordEntry, wrong: WordEntry[]): ChoiceProblem => {
+  const words = shuffle([right, ...wrong]);
+  return { prompt, options: words.map((w) => w.word), images: words.map((w) => w.image), answer: words.indexOf(right) };
+};
+
+export const memoryImages: Exercise<MemoryProblem> = {
+  id: 'memoryImages',
+  title: 'Mémoire des images',
+  category: 'logic',
+  icon: '🃏',
+  Board: MemoryBoard,
+  generate: (d) => {
+    const words = sample(IMAGED, d === 'easy' ? 3 : d === 'medium' ? 4 : 6);
+    return {
+      prompt: 'Retrouve chaque image et son mot',
+      cards: shuffle(words.flatMap((w) => [{ pair: w.word, label: w.word, image: w.image }, { pair: w.word, label: w.word }])),
+    };
+  },
+};
+
+export const oddImage = choice('oddImage', "Trouve l'image intruse", '🕵️', 'logic', (d) => {
+  const n = d === 'easy' ? 3 : d === 'medium' ? 4 : 5;
+  const category = pick(CATEGORIES.filter((c) => IMAGED.filter((w) => w.categories.includes(c)).length >= n - 1));
+  const group = sample(IMAGED.filter((w) => w.categories.includes(category)), n - 1);
+  const intruder = pick(IMAGED.filter((w) => !w.categories.includes(category)));
+  return pictureOptions("Quelle image n'est pas comme les autres ?", intruder, group);
+});
+
+export const sortImages = sorting('sortImages', 'Range les images', '🗂️', 'logic', (d) => {
+  const bins = sample(CATEGORIES, d === 'easy' ? 2 : d === 'medium' ? 3 : 4);
+  const items = bins.flatMap((bin) =>
+    sample(IMAGED.filter((w) => w.categories.includes(bin) && !shares(w, bins.filter((b) => b !== bin))), 2).map((w) => ({
+      label: w.word,
+      image: w.image,
+      bin,
+    })),
+  );
+  return { prompt: 'Dans quelle boîte va chaque image ?', bins: bins.map((b) => ({ id: b, label: b })), items: shuffle(items) };
+});
+
+/** The picture is blurred at first and slowly becomes clear (CSS animation); the longer, the harder to wait for. */
+const REVEAL: Record<Difficulty, string> = { easy: '5s', medium: '8s', hard: '12s' };
+export const mysteryWord = choice('mysteryWord', 'Quel est le mot caché ?', '🙈', 'logic', (d) => {
+  const target = pick(IMAGED);
+  const wrong = sample(ALL_WORDS.filter((w) => !shares(w, target.categories)), WRONG[d]);
+  return withOptions(
+    'Quel est le mot caché ?',
+    target.word,
+    wrong.map((w) => w.word),
+    <img className="word-img mystery" style={{ animationDuration: REVEAL[d] }} src={target.image} alt="" />,
+  );
 });

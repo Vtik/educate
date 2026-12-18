@@ -9,6 +9,8 @@ export interface ChoiceProblem {
   /** Emoji, text or any React node (e.g. a clock) shown above the options. */
   visual?: ReactNode;
   options: string[];
+  /** Optional picture (URL) for each option, same order as options; the option text then becomes the accessible name. */
+  images?: (string | undefined)[];
   /** Index of the right option. */
   answer: number;
 }
@@ -43,7 +45,7 @@ export function ChoiceBoard({ problem, bus }: BoardProps<ChoiceProblem>) {
             disabled={wrong.includes(i) || solved}
             onClick={() => pick(i)}
           >
-            {o}
+            {problem.images?.[i] ? <img className="pic" src={problem.images[i]} alt={o} draggable={false} /> : o}
           </button>
         ))}
       </div>

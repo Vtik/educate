@@ -37,6 +37,7 @@ test('all registered games generate valid problems', () => {
           const c = p as ChoiceProblem;
           expect(new Set(c.options).size, ex.id).toBe(c.options.length);
           expect(c.answer, ex.id).toBeLessThan(c.options.length);
+          if (c.images) expect(c.images, ex.id).toHaveLength(c.options.length);
         } else if ('cards' in p) {
           const m = p as MemoryProblem;
           for (const c of m.cards) expect(m.cards.filter((x) => x.pair === c.pair), ex.id).toHaveLength(2);
@@ -110,4 +111,8 @@ test('every board renders without crashing at every level', async () => {
       expect(html.length, ex.id).toBeGreaterThan(20);
     }
   }
+});
+
+test('picture games are registered when images exist', () => {
+  for (const id of ['matchImage', 'memoryImages', 'oddImage', 'sortImages', 'mysteryWord']) expect(exercises.map((e) => e.id), id).toContain(id);
 });
