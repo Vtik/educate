@@ -33,6 +33,8 @@ npm test       # logic tests
 The word games (Épelle le mot, Lettre manquante, Remets les lettres, Un ou une) read `data/words_fr.csv` (`mot;determinant;categorie;phrase`, UTF-8), parsed in `src/data/words.ts`.
 Images are optional: drop `data/images/<n>.png` (or jpg, webp, svg, gif), where `<n>` is the line number in `words_fr.csv`. The header is line 1, so the first word is `2.png`. For a word listed in several categories, the image of any of its lines is used. Restart the dev server after adding files. Without an image, the game shows the example sentence with the word hidden.
 
+Keep the full-size originals in `data/images-src/` (git-ignored, named `<n>.png`, `<n>.jpg`…) and run `npm run images`. It writes `data/images/<n>.webp`, longest side 400 px, quality 80 (about 20 to 40 KB each), and skips pictures that are already up to date. Another folder can be given: `npm run images -- <source> <output>`.
+
 ## Add an exercise
 
 1. Pick the board that fits (or write a new `Board` component that emits events on the `bus` prop: `Events.StepSolved`, `Events.WrongAnswer`, `Events.ProblemSolved`).
