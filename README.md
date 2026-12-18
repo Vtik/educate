@@ -28,6 +28,10 @@ npm test       # logic tests
   - Lettres: Épelle le mot (`spelling/`), Lettre manquante (`quizGames.ts`), Remets les lettres, Les syllabes, L'alphabet (`slotGames.ts`), Majuscule / minuscule, Un ou une, Singulier / pluriel (`sortGames.ts`), and from the word list (`wordGames.ts`): Les rimes, Complète la phrase, Le bon petit mot, Remets la phrase, Range par catégorie, Combien de lettres ?.
   - Logique: Mémoire (`memory.ts`), Trouve l'intrus (`choiceGames.tsx`), Le mot intrus (`wordGames.ts`), Guide le robot and Où est-il ? (`logicGames.ts`, the second on the generic `GridBoard`), Mini-sudoku (`sudoku/`), Symétrie (`symmetry/`), and the picture games (`wordGames.tsx`, only when `data/images` has pictures): Associe le mot à son image (Lettres), Mémoire des images, Trouve l'image intruse, Range les images, Quel est le mot caché ? (Logique), Couleurs et formes (`sortGames.ts`).
 
+## Series mode
+
+The "Mode série" card on the main page chains exercises: pick the level (easy by default), the number of exercises (5, 10, 20, 50 or 100) and which exercises may come up (by category or one by one), then play them one after the other. Each exercise comes up about equally often and never twice in a row. A summary ends the series.
+The options are saved in the browser (`localStorage`, key `educate.series.v1`) at each launch and pre-selected next time. Exercises added to the app later are ticked automatically. Code: `src/core/seriesSettings.ts` (options), `series.ts` (order), `SeriesSetup.tsx`, `SeriesScreen.tsx`.
 ## Words and images
 
 The word games (Épelle le mot, Lettre manquante, Remets les lettres, Un ou une) read `data/words_fr.csv` (`mot;determinant;categorie;phrase`, UTF-8), parsed in `src/data/words.ts`.

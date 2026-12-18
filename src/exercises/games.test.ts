@@ -171,3 +171,13 @@ test('symmetry: at least 3 cells to colour on the right', () => {
     }
   }
 });
+test('series screens render', async () => {
+  const { createElement } = await import('react');
+  const { renderToString } = await import('react-dom/server');
+  const { SeriesSetup } = await import('../core/SeriesSetup');
+  const { SeriesScreen } = await import('../core/SeriesScreen');
+  const noop = () => {};
+  expect(renderToString(createElement(SeriesSetup, { onStart: noop, onBack: noop }))).toContain('aria-pressed');
+  const options = { difficulty: 'easy' as const, length: 5, ids: exercises.map((e) => e.id) };
+  expect(renderToString(createElement(SeriesScreen, { options, onSettings: noop, onHome: noop }))).toContain('1 / 5');
+});

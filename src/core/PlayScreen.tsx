@@ -1,11 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { bus, Events } from './eventBus';
+import { useState } from 'react';
+import { ExerciseStage } from './ExerciseStage';
 import type { Difficulty, Exercise } from './exercise';
 import { fr } from './strings.fr';
 import { useScore } from './useScore';
-
-// Phaser (~1.2 MB) is only fetched when a game opens; the menus load without it.
-const PhaserHost = lazy(() => import('./PhaserHost').then((m) => ({ default: m.PhaserHost })));
 
 const LEVELS: Difficulty[] = ['easy', 'medium', 'hard'];
 
@@ -20,19 +17,6 @@ export function PlayScreen({ ex, onBack }: PlayScreenProps) {
   const [diff, setDiff] = useState<Difficulty>('easy');
   const [round, setRound] = useState(() => ({ n: 0, problem: ex.generate('easy') }));
   const score = useScore();
-  const [wobble, setWobble] = useState(false);
-
-  // A wrong answer shakes the board (CSS animation, restarted on every wrong answer).
-  useEffect(() => {
-    const onWrong = () => {
-      setWobble(false);
-      requestAnimationFrame(() => setWobble(true));
-    };
-    bus.on(Events.WrongAnswer, onWrong);
-    return () => {
-      bus.off(Events.WrongAnswer, onWrong);
-    };
-  }, []);
 
   const next = (d = diff) => setRound((r) => ({ n: r.n + 1, problem: ex.generate(d) }));
 
@@ -68,18 +52,7 @@ export function PlayScreen({ ex, onBack }: PlayScreenProps) {
           </button>
         </div>
       </header>
-
-      <div className="stage">
-        <section className={`board ${wobble ? 'wobble' : ''}`} onAnimationEnd={(e) => e.target === e.currentTarget && setWobble(false)}>
-          <Suspense fallback={null}>
-            <PhaserHost />
-          </Suspense>
-          <ex.Board key={round.n} problem={round.problem} bus={bus} />
-          <button type="button" className="next" onClick={() => next()}>
-            {fr.next}
-          </button>
-        </section>
-      </div>
+      <ExerciseStage ex={ex} problem={round.problem} boardKey={round.n} onNext={() => next()} nextLabel={fr.next} />
     </div>
   );
 }
