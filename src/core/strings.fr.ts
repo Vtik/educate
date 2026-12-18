@@ -1,0 +1,16 @@
+export const fr = {
+  appTitle: 'Mes exercices',
+  pickCategory: 'Que veux-tu faire ?',
+  pickGame: 'Choisis un jeu',
+  back: '← Retour',
+  difficulty: 'Niveau',
+  levels: { easy: 'Facile', medium: 'Moyen', hard: 'Difficile' },
+  next: 'Problème suivant',
+  correct: 'Bonnes réponses',
+  wrong: 'Erreurs',
+  reset: 'Réinitialiser',
+  bravo: 'Bravo ! 🎉',
+  cheers: ['Youpi !', 'Super !', 'Génial !', 'Waouh !', 'Champion !', 'Trop fort !', 'Bravo !'],
+  retry: 'Essaie encore !',
+  compute: 'Combien ça fait ?',
+} as const;

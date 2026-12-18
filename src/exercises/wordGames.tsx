@@ -1,0 +1,73 @@
+import type { Difficulty } from '../core/exercise';
+import { int, pick, sample, shuffle } from '../core/random';
+import { ALL_WORDS, blank, type WordEntry } from '../data/words';
+import { choice, withOptions } from './choiceGames';
+import { quiz } from './quizGames';
+import { problem, slots } from './slotGames';
+import { WORDS } from './spelling/words';
+import { count, sorting } from './sortGames';
+
+/** Word games built on data/words_fr.csv (word, determinant, categories, example sentence). */
+const CATEGORIES = [...new Set(ALL_WORDS.flatMap((w) => w.categories))];
+const shares = (w: WordEntry, categories: string[]) => w.categories.some((c) => categories.includes(c));
+
+/** Number of wrong options per level. */
+const WRONG: Record<Difficulty, number> = { easy: 2, medium: 3, hard: 4 };
+
+export const fillSentence = choice('fillSentence', 'Complète la phrase', '✍️', 'letters', (d) => {
+  const target = pick(ALL_WORDS);
+  const wrong = sample(ALL_WORDS.filter((w) => !shares(w, target.categories)), WRONG[d]);
+  return withOptions('Quel mot manque ?', target.word, wrong.map((w) => w.word), blank(target));
+});
+
+export const determiner = choice('determiner', 'Le bon petit mot', '🏷️', 'letters', (d) => {
+  const options = d === 'easy' ? ['un', 'une'] : d === 'medium' ? ['un', 'une', 'des'] : ['un', 'une', 'des', 'du'];
+  const target = pick(ALL_WORDS.filter((w) => options.includes(w.determinant)));
+  return withOptions(`Quel petit mot va devant « ${target.word} » ?`, target.determinant, options.filter((o) => o !== target.determinant));
+});
+
+/** Sentences are split into words; the longer the sentence, the harder. */
+const SENTENCES = ALL_WORDS.map((w) => w.phrase.split(' '));
+const LENGTH: Record<Difficulty, (n: number) => boolean> = {
+  easy: (n) => n <= 4,
+  medium: (n) => n === 5,
+  hard: (n) => n >= 6,
+};
+export const sentenceOrder = slots('sentenceOrder', 'Remets la phrase', '💬', 'letters', (d) => {
+  const solution = pick(SENTENCES.filter((s) => LENGTH[d](s.length)));
+  return problem({ prompt: "Remets la phrase dans l'ordre", solution, wide: true });
+});
+
+export const wordCategory = sorting('wordCategory', 'Range par catégorie', '🗂️', 'letters', (d) => {
+  const bins = sample(CATEGORIES, d === 'easy' ? 2 : d === 'medium' ? 3 : 4);
+  const per = count(d) / bins.length;
+  // A word listed under several categories only counts if exactly one of the chosen boxes fits it.
+  const items = bins.flatMap((bin) =>
+    sample(ALL_WORDS.filter((w) => w.categories.includes(bin) && !shares(w, bins.filter((b) => b !== bin))), per).map((w) => ({
+      label: w.word,
+      bin,
+    })),
+  );
+  return { prompt: 'Dans quelle boîte va chaque mot ?', bins: bins.map((b) => ({ id: b, label: b })), items: shuffle(items) };
+});
+
+export const oddWord = choice('oddWord', 'Le mot intrus', '🧐', 'logic', (d) => {
+  const n = d === 'easy' ? 3 : d === 'medium' ? 4 : 5;
+  const category = pick(CATEGORIES.filter((c) => ALL_WORDS.filter((w) => w.categories.includes(c)).length >= n));
+  const group = sample(ALL_WORDS.filter((w) => w.categories.includes(category)), n - 1);
+  const intruder = pick(ALL_WORDS.filter((w) => !w.categories.includes(category)));
+  return withOptions('Quel mot n\'est pas comme les autres ?', intruder.word, group.map((w) => w.word));
+});
+
+/** Needs pictures: it is only registered once data/images has files matching the word list. */
+export const matchImage = choice('matchImage', 'Associe le mot à son image', '🖼️', 'letters', (d) => {
+  const target = pick(ALL_WORDS.filter((w) => w.image));
+  const pool = ALL_WORDS.filter((w) => w !== target && (d === 'hard' ? target.categories.some((c) => w.categories.includes(c)) : !shares(w, target.categories)));
+  const wrong = sample(pool, WRONG[d]);
+  return withOptions('Quel est ce mot ?', target.word, wrong.map((w) => w.word), <img className="word-img" src={target.image} alt="" />);
+});
+
+export const letterCount = quiz('letterCount', 'Combien de lettres ?', '🔠', 'letters', (d) => {
+  const { word, image } = pick(WORDS[d]);
+  return { before: `${word} :`, after: 'lettres', image, answer: String(word.length), prompt: 'Compte les lettres' };
+});

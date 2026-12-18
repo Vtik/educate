@@ -1,0 +1,45 @@
+# Educate
+
+Kid-friendly exercise framework (French UI) built with React, Vite and Phaser 3. React renders the exercise boards; a Phaser mascot reacts through a shared event bus.
+
+## Run
+
+```bash
+nvm use        # Node version from .nvmrc
+npm install
+npm run dev    # development server
+npm run build  # type-check + production build
+npm test       # logic tests
+```
+
+## Architecture
+
+- `src/core/` is the generic shell: a two-level card menu (`categories.ts` → `CardMenu`), `PlayScreen` (one game with difficulty Facile / Moyen / Difficile and per-game correct/wrong counters via `useScore`), `eventBus` (shared `Phaser.Events.EventEmitter`), the `Exercise` contract, the registry, `random.ts` helpers, and the reusable `KeyPad` (`digits` or `letters`) and `useDragDrop` (Pointer Events, touch + mouse).
+- `src/core/boards/` are generic boards. A game is mostly **a problem generator** that feeds one of them:
+  - `QuizBoard`: type the answer on a key pad (questions with text before/after the answer, optional emoji).
+  - `SlotBoard`: drag tiles into ordered slots (separators, labels, custom accept rule).
+  - `SortBoard`: drag items into boxes.
+  - `ChoiceBoard`: tap the right option (the visual can be any React node, e.g. a clock).
+  - `MemoryBoard`: flip cards and find pairs.
+- `src/phaser/MascotScene.ts` is the mascot. It listens to `step-solved` (jump and stars), `wrong-answer` (wobble) and `problem-solved` (random celebration: spin, dance, grow, confetti, rainbow, fireworks, tappable balloons).
+- `src/exercises/` are the games:
+  - Maths: Addition / Soustraction posée (`verticalAddition/`), tables + − × (`tables.tsx`), Compléter le calcul, Compte les objets, Suite de nombres, Double et moitié, La monnaie (`quizGames.ts`), Pairs et impairs (`sortGames.ts`), Plus grand / plus petit, Compose / Décompose le nombre, Range les nombres (`slotGames.ts`), L'heure (`choiceGames.tsx`), Centaines / dizaines / unités et Décompose en c, d, u (`measureGames.ts`).
+  - Mesures (`measureGames.ts`): Les jours de la semaine, Les mois de l'année, Avant / après, Jours / semaines / mois, Mètres et centimètres, Quelle unité ?, Euros et centimes, Les centimes.
+  - Lettres: Épelle le mot (`spelling/`), Lettre manquante (`quizGames.ts`), Remets les lettres, Les syllabes, L'alphabet (`slotGames.ts`), Majuscule / minuscule, Un ou une, Singulier / pluriel (`sortGames.ts`), Les rimes (`choiceGames.tsx`), and from the word list (`wordGames.ts`): Complète la phrase, Le bon petit mot, Remets la phrase, Range par catégorie, Combien de lettres ?.
+  - Logique: Mémoire (`memory.ts`), Trouve l'intrus (`choiceGames.tsx`), Le mot intrus (`wordGames.ts`), Couleurs et formes (`sortGames.ts`).
+
+## Words and images
+
+The word games (Épelle le mot, Lettre manquante, Remets les lettres, Un ou une) read `data/words_fr.csv` (`mot;determinant;categorie;phrase`, UTF-8), parsed in `src/data/words.ts`.
+Images are optional: drop `data/images/<n>.png` (or jpg, webp, svg, gif), where `<n>` is the line number in `words_fr.csv`. The header is line 1, so the first word is `2.png`. For a word listed in several categories, the image of any of its lines is used. Restart the dev server after adding files. Without an image, the game shows the example sentence with the word hidden.
+
+## Add an exercise
+
+1. Pick the board that fits (or write a new `Board` component that emits events on the `bus` prop: `Events.StepSolved`, `Events.WrongAnswer`, `Events.ProblemSolved`).
+2. Write a `generate(difficulty)` that returns that board's problem, and describe the game: `id`, `title`, `category`, `icon`.
+   Example: a new typed game is one `quiz('id', 'Titre', '🎯', 'maths', (d) => ({ before: '2 + 2 =', answer: '4' }))` in `src/exercises/quizGames.ts`.
+3. Add it to `src/core/registry.ts`. Categories (Maths, Mesures, Lettres, Logique) are listed in `src/core/categories.ts`.
+
+## French text
+
+UI strings of the shell live in `src/core/strings.fr.ts`; each game keeps its French text next to its code (`strings.fr.ts` in a folder, or at the top of the grouped game files). Spelling words are A-Z only, without accents.
