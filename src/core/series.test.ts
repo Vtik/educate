@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { planSeries } from './series';
+import { loadMemory, recordPlay, saveMemory, weightOf } from './seriesMemory';
 import { defaultOptions, loadOptions, saveOptions } from './seriesSettings';
 
 const fakeStore = () => {
@@ -37,4 +38,32 @@ test('series options: unknown ids dropped, new exercises ticked, garbage ignored
   store.setItem('educate.series.v1', 'not json');
   expect(loadOptions(ALL, store)).toEqual(defaultOptions(ALL));
   expect(loadOptions(ALL, null)).toEqual(defaultOptions(ALL));
+});
+test('planSeries: an exercise with a higher weight comes up more often, but gently', () => {
+  const count = { a: 0, b: 0 };
+  for (let i = 0; i < 300; i++) {
+    for (const id of planSeries(['a', 'b', 'c', 'd'], 20, { a: 2, b: 1.25 })) if (id in count) count[id as 'a' | 'b']++;
+  }
+  // a: 2 places out of 5 per round (40 %), b: about 1.25 out of 4.25 (29 %), c and d about 24 %
+  expect(count.a).toBeGreaterThan(count.b);
+  expect(count.a / (300 * 20)).toBeLessThan(0.5);
+  expect(count.b / (300 * 20)).toBeGreaterThan(0.2);
+});
+
+test('series memory: weights stay between 1 and 2, only the last 5 plays count, garbage is ignored', () => {
+  expect(weightOf(undefined)).toBe(1);
+  expect(weightOf([0, 0, 0])).toBe(1);
+  expect(weightOf([1])).toBe(1.25);
+  expect(weightOf([9, 9])).toBe(2);
+  let memory = {};
+  for (const errors of [3, 0, 0, 0, 0, 0]) memory = recordPlay(memory, 'a', errors);
+  expect(memory).toEqual({ a: [0, 0, 0, 0, 0] });
+  const store = fakeStore();
+  saveMemory(recordPlay({}, 'a', 2), store);
+  expect(loadMemory(store)).toEqual({ a: [2] });
+  store.setItem('educate.series.memory.v1', '{"a":[1,"x",-3],"b":"nope"}');
+  expect(loadMemory(store)).toEqual({ a: [1] });
+  store.setItem('educate.series.memory.v1', '[1,2]');
+  expect(loadMemory(store)).toEqual({});
+  expect(loadMemory(null)).toEqual({});
 });

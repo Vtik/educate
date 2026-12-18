@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { bus, Events } from './eventBus';
 import { ExerciseStage } from './ExerciseStage';
 import { exercises } from './registry';
 import { planSeries } from './series';
+import { loadMemory, type Memory, recordPlay, saveMemory, weightOf } from './seriesMemory';
 import type { SeriesOptions } from './seriesSettings';
 import { fr } from './strings.fr';
 import { useScore } from './useScore';
@@ -13,15 +14,32 @@ interface SeriesScreenProps {
   onHome: () => void;
 }
 
-const start = (options: SeriesOptions) => {
-  const plan = planSeries(options.ids, options.length);
-  return { plan, index: 0, problem: build(plan[0], options), solved: false, successes: 0, errors: {} as Record<string, number>, finished: false };
+/** A new series; exercises with recent errors (from the memory) get a slightly higher chance to come up. */
+const start = (options: SeriesOptions, memory: Memory) => {
+  const weights = Object.fromEntries(options.ids.map((id) => [id, weightOf(memory[id])]));
+  const plan = planSeries(options.ids, options.length, weights);
+  return {
+    plan,
+    index: 0,
+    problem: build(plan[0], options),
+    solved: false,
+    /** Errors made on the exercise now on screen. */
+    playErrors: 0,
+    successes: 0,
+    /** Errors of the whole series, per exercise id. */
+    errors: {} as Record<string, number>,
+    finished: false,
+  };
 };
 const build = (id: string, o: SeriesOptions) => exercises.find((e) => e.id === id)!.generate(o.difficulty);
 
 /** A series: one exercise after the other, taken from the chosen list, with a summary at the end. */
 export function SeriesScreen({ options, onSettings, onHome }: SeriesScreenProps) {
-  const [run, setRun] = useState(() => start(options));
+  const memory = useRef<Memory>(null as unknown as Memory);
+  memory.current ??= loadMemory();
+  const [run, setRun] = useState(() => start(options, memory.current));
+  const runRef = useRef(run);
+  runRef.current = run;
   const score = useScore();
   const t = fr.series;
   const ex = exercises.find((e) => e.id === run.plan[run.index])!;
@@ -34,7 +52,7 @@ export function SeriesScreen({ options, onSettings, onHome }: SeriesScreenProps)
     const onWrong = () =>
       setRun((r) => {
         const id = r.plan[r.index];
-        return { ...r, errors: { ...r.errors, [id]: (r.errors[id] ?? 0) + 1 } };
+        return { ...r, playErrors: r.playErrors + 1, errors: { ...r.errors, [id]: (r.errors[id] ?? 0) + 1 } };
       });
     bus.on(Events.ProblemSolved, onSolved);
     bus.on(Events.WrongAnswer, onWrong);
@@ -44,12 +62,30 @@ export function SeriesScreen({ options, onSettings, onHome }: SeriesScreenProps)
     };
   }, []);
 
-  const next = () =>
-    setRun((r) =>
-      r.index === r.plan.length - 1
-        ? { ...r, finished: true }
-        : { ...r, index: r.index + 1, problem: build(r.plan[r.index + 1], options), solved: false },
+  /** Remembers how the exercise on screen went (an exercise left unsolved counts as one more error). */
+  const remember = (r: typeof run, unsolved: boolean) => {
+    memory.current = recordPlay(memory.current, r.plan[r.index], r.playErrors + (unsolved ? 1 : 0));
+    saveMemory(memory.current);
+  };
+
+  // leaving the series in the middle of an exercise keeps the errors made on it
+  useEffect(
+    () => () => {
+      const r = runRef.current;
+      if (!r.finished && r.playErrors > 0) remember(r, !r.solved);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+
+  const next = () => {
+    remember(run, !run.solved);
+    setRun(
+      last
+        ? { ...run, finished: true }
+        : { ...run, index: run.index + 1, problem: build(run.plan[run.index + 1], options), solved: false, playErrors: 0 },
     );
+  };
 
   // every exercise of the series with its number of errors, the most missed first
   const errorList = [...new Set(run.plan)]
@@ -79,7 +115,7 @@ export function SeriesScreen({ options, onSettings, onHome }: SeriesScreenProps)
               ))}
             </ul>
             <div className="chips">
-              <button type="button" className="chip on" onClick={() => { setRun(start(options)); score.reset(); }}>
+              <button type="button" className="chip on" onClick={() => { setRun(start(options, memory.current)); score.reset(); }}>
                 {t.replay}
               </button>
               <button type="button" className="chip" onClick={onSettings}>

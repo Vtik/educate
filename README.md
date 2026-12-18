@@ -30,7 +30,8 @@ npm test       # logic tests
 
 ## Series mode
 
-The "Mode série" card on the main page chains exercises: pick the level (easy by default), the number of exercises (5, 10, 20, 50 or 100) and which exercises may come up (by category or one by one), then play them one after the other. Each exercise comes up about equally often and never twice in a row. A summary ends the series.
+The "Mode série" card on the main page chains exercises: pick the level (easy by default), the number of exercises (5, 10, 20, 50 or 100) and which exercises may come up (by category or one by one), then play them one after the other. Each exercise comes up about equally often and never twice in a row. A summary ends the series, with the number of errors per exercise.
+The series also remember the errors of the last 5 plays of each exercise (`localStorage`, key `educate.series.memory.v1`, code in `src/core/seriesMemory.ts`). An exercise with recent errors gets a slightly higher chance to come up: 25 % more per error, at most twice as often. An exercise skipped without being solved counts as one error. Clean plays push old errors out of the memory, so the extra chance fades by itself.
 The options are saved in the browser (`localStorage`, key `educate.series.v1`) at each launch and pre-selected next time. Exercises added to the app later are ticked automatically. Code: `src/core/seriesSettings.ts` (options), `series.ts` (order), `SeriesSetup.tsx`, `SeriesScreen.tsx`.
 ## Words and images
 
