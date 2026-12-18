@@ -3,6 +3,7 @@ import { clock, oddOneOut } from '../exercises/choiceGames';
 import {
   determiner, fillSentence, HAS_IMAGES, letterCount, matchImage, memoryImages, mysteryWord, oddImage, oddWord, rhyme, sentenceOrder, sortImages, wordCategory,
 } from '../exercises/wordGames';
+import { robot, whereIs } from '../exercises/logicGames';
 import { memory } from '../exercises/memory';
 import {
   calendar, cents, euroCents, hundredsTensUnits, lengths, monthsOrder, splitNumber, timeUnits, unitChoice, weekDays,
@@ -11,6 +12,8 @@ import { counting, doubleHalf, fillBlank, missingLetter, money, sequence } from 
 import { alphabet, compare, compose, decompose, ordering, syllables, unscramble } from '../exercises/slotGames';
 import { caseMatch, colorsShapes, gender, parity, plural } from '../exercises/sortGames';
 import { spelling } from '../exercises/spelling';
+import { sudoku } from '../exercises/sudoku';
+import { symmetry } from '../exercises/symmetry';
 import { additionTable, multiplicationTable, subtractionTable } from '../exercises/tables';
 import { addition, subtraction } from '../exercises/verticalAddition';
 
@@ -66,6 +69,10 @@ export const exercises: Exercise<any>[] = [
   memory,
   oddOneOut,
   oddWord,
+  robot,
+  whereIs,
+  sudoku,
+  symmetry,
   ...(HAS_IMAGES ? [memoryImages, oddImage, sortImages, mysteryWord] : []),
   colorsShapes,
 ];

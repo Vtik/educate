@@ -60,7 +60,7 @@ export function SlotBoard({ problem, bus }: BoardProps<SlotProblem>) {
     <div>
       <Message done={done} prompt={problem.prompt} retry={!!msg} />
       {problem.image && <img className="word-img" src={problem.image} alt="" />}
-      {problem.hint && <div className="visual">{problem.hint}</div>}
+      {problem.hint && <div className={`visual ${problem.hint.includes('\n') ? 'grid-text' : ''}`}>{problem.hint}</div>}
       <div className={`slots ${problem.wide ? 'wide' : ''}`}>
         {before && <span className="sign">{before}</span>}
         {placed.map((v, i) => (

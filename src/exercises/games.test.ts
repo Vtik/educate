@@ -41,7 +41,7 @@ test('all registered games generate valid problems', () => {
         } else if ('cards' in p) {
           const m = p as MemoryProblem;
           for (const c of m.cards) expect(m.cards.filter((x) => x.pair === c.pair), ex.id).toHaveLength(2);
-        } else if (!('a' in p) && !('seconds' in p) && !('word' in p)) {
+        } else if (!['a', 'seconds', 'word', 'rounds', 'puzzle', 'half'].some((k) => k in p)) {
           throw new Error(`${ex.id}: unknown problem shape`);
         }
       }
@@ -115,4 +115,59 @@ test('every board renders without crashing at every level', async () => {
 
 test('picture games are registered when images exist', () => {
   for (const id of ['matchImage', 'memoryImages', 'oddImage', 'sortImages', 'mysteryWord']) expect(exercises.map((e) => e.id), id).toContain(id);
+});
+
+test('mini-sudoku: one solution, filled cells match it, easy has 10 of 16 given', async () => {
+  const { makePuzzle, countSolutions } = await import('./sudoku/logic');
+  for (const blanks of [6, 8, 10]) {
+    for (let i = 0; i < 30; i++) {
+      const { puzzle, solution } = makePuzzle(blanks);
+      expect(countSolutions([...puzzle])).toBe(1);
+      expect(puzzle.filter((v) => v === 0).length).toBeLessThanOrEqual(blanks);
+      puzzle.forEach((v, k) => v && expect(v).toBe(solution[k]));
+    }
+  }
+  expect(makePuzzle(6).puzzle.filter((v) => v > 0).length).toBe(10);
+});
+
+test('robot: the arrows lead from the robot to the house, in any order', () => {
+  const robot = exercises.find((e) => e.id === 'robot')!;
+  const step: Record<string, [number, number]> = { '⬆️': [-1, 0], '➡️': [0, 1], '⬇️': [1, 0], '⬅️': [0, -1] };
+  for (const d of LEVELS) {
+    for (let i = 0; i < 50; i++) {
+      const p = robot.generate(d) as SlotProblem;
+      const rows = p.hint!.split('\n').map((r) => Array.from(r));
+      const find = (e: string) => rows.flatMap((r, y) => r.map((c, x) => (c === e ? [y, x] : null))).find(Boolean)!;
+      const [y0, x0] = find('🤖');
+      const [y1, x1] = find('🏠');
+      const reversed = [...p.solution].reverse();
+      const end = reversed.reduce(([y, x], a) => [y + step[a][0], x + step[a][1]], [y0, x0]);
+      expect(end).toEqual([y1, x1]);
+      // an arrow the path does not need is refused
+      const unused = Object.keys(step).find((a) => !p.solution.includes(a));
+      if (unused) expect(p.accept!(p.solution.map(() => null), 0, unused)).toBe(false);
+    }
+  }
+});
+
+test('whereIs: every answer is a cell of the grid', () => {
+  const where = exercises.find((e) => e.id === 'whereIs')!;
+  for (const d of LEVELS) {
+    for (let i = 0; i < 100; i++) {
+      const p = where.generate(d) as { cells: string[]; rounds: { answers: number[] }[] };
+      expect(new Set(p.cells).size).toBe(9);
+      for (const r of p.rounds) for (const a of r.answers) expect(a >= 0 && a < 9).toBe(true);
+    }
+  }
+});
+
+test('symmetry: at least 3 cells to colour on the right', () => {
+  const sym = exercises.find((e) => e.id === 'symmetry')!;
+  for (const d of LEVELS) {
+    for (let i = 0; i < 50; i++) {
+      const p = sym.generate(d) as { rows: number; cols: number; half: boolean[] };
+      expect(p.half).toHaveLength((p.rows * p.cols) / 2);
+      expect(p.half.filter(Boolean).length).toBeGreaterThanOrEqual(3);
+    }
+  }
 });

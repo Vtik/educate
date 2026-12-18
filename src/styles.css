@@ -204,3 +204,34 @@ header h2 { font-size: clamp(1rem, 3svh, 1.4rem); }
 .mcard .pic { height: clamp(2.5rem, 11vh, 6rem); margin: 0 auto; }
 .mystery { animation: reveal 8s linear forwards; }
 @keyframes reveal { from { filter: blur(24px); } to { filter: blur(0); } }
+
+/* grid games: robot map, "where is it", mini-sudoku, symmetry */
+.visual.grid-text { white-space: pre; font-size: clamp(1.1rem, 3.8vh, 2.4rem); line-height: 1.1; }
+.tgrid { display: grid; gap: clamp(0.3rem, 1vh, 0.6rem); width: min(100%, 22rem, 36vh); margin: clamp(0.4rem, 2vh, 1rem) auto; }
+.tcell {
+  aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; font-size: clamp(1.6rem, 6vh, 3.2rem); font-family: inherit;
+  border: none; border-radius: 0.8rem; background: #fff4d6; box-shadow: 0 4px 0 #c9b27c;
+}
+.tcell.right { background: #8ce99a; opacity: 1; }
+.tcell.bad { background: #ff8787; opacity: 0.6; }
+.sudoku { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 20rem, 34vh); margin: clamp(0.4rem, 2vh, 1rem) auto; }
+.scell {
+  aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; font-family: inherit; font-size: clamp(1.4rem, 5vh, 2.6rem); font-weight: bold;
+  color: var(--chalk); background: #ffffff14; border: 2px solid #ffffff40; border-radius: 0;
+}
+.scell.given { background: #ffffff33; }
+.scell.sel { outline: 3px solid var(--chalk-yellow); outline-offset: -3px; background: #ffe06633; }
+.scell.edge-r { border-right: 4px solid var(--chalk); }
+.scell.edge-b { border-bottom: 4px solid var(--chalk); }
+.scell:disabled { opacity: 1; color: var(--chalk); }
+.palette { display: flex; justify-content: center; gap: 0.6rem; margin-top: clamp(0.3rem, 1.5vh, 1rem); }
+.palette button {
+  min-width: clamp(3rem, 9vh, 5rem); min-height: clamp(3rem, 9vh, 5rem); padding: 0; font-family: inherit; font-size: clamp(1.4rem, 4.5vh, 2.6rem); font-weight: bold;
+  border: none; border-radius: 0.8rem; background: #fff4d6; color: #3b2f1e; box-shadow: 0 4px 0 #c9b27c;
+}
+.palette button:disabled { opacity: 0.5; }
+.sym { display: grid; gap: 3px; width: min(100%, calc(var(--cols) * 11vh), 28rem); margin: clamp(0.4rem, 2vh, 1rem) auto; }
+.symcell { aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; border: 2px dashed #ffffff40; border-radius: 0.3rem; background: #ffffff14; }
+.symcell.axis { border-right: 4px solid var(--chalk-yellow); }
+.symcell.bad { background: #ff8787; }
+.symcell:disabled { cursor: default; opacity: 1; }
