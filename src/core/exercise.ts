@@ -1,13 +1,13 @@
-import type Phaser from 'phaser';
 import type { ComponentType } from 'react';
 import type { CategoryId } from './categories';
+import type { Bus } from './eventBus';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export interface BoardProps<P> {
   problem: P;
   /** Emit Events.StepSolved / WrongAnswer / ProblemSolved on this bus. */
-  bus: Phaser.Events.EventEmitter;
+  bus: Bus;
 }
 
 /**

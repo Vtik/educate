@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { bus, Events } from './eventBus';
 import type { Difficulty, Exercise } from './exercise';
-import { PhaserHost } from './PhaserHost';
 import { fr } from './strings.fr';
 import { useScore } from './useScore';
+
+// Phaser (~1.2 MB) is only fetched when a game opens; the menus load without it.
+const PhaserHost = lazy(() => import('./PhaserHost').then((m) => ({ default: m.PhaserHost })));
 
 const LEVELS: Difficulty[] = ['easy', 'medium', 'hard'];
 
@@ -69,7 +71,9 @@ export function PlayScreen({ ex, onBack }: PlayScreenProps) {
 
       <div className="stage">
         <section className={`board ${wobble ? 'wobble' : ''}`} onAnimationEnd={(e) => e.target === e.currentTarget && setWobble(false)}>
-          <PhaserHost />
+          <Suspense fallback={null}>
+            <PhaserHost />
+          </Suspense>
           <ex.Board key={round.n} problem={round.problem} bus={bus} />
           <button type="button" className="next" onClick={() => next()}>
             {fr.next}
