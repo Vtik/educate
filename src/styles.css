@@ -77,7 +77,9 @@ header h2 { font-size: clamp(1rem, 3vh, 1.4rem); }
 
 /* the board is a chalkboard in a wooden frame, with a chalk tray */
 .board {
-  position: relative; flex: 1; min-width: 0; align-self: center; padding: 0.6rem 1rem; container-type: inline-size;
+  position: relative; flex: 1; min-width: 0; align-self: stretch; padding: 0.6rem 1rem; container-type: inline-size;
+  /* the board fills the free height and its content sits in the middle of it, whatever the game */
+  display: flex; flex-direction: column; justify-content: safe center;
   color: var(--chalk); background: var(--chalkboard);
   border: 12px solid var(--wood); border-radius: 0.5rem;
   box-shadow: inset 0 0 40px #0006, 0 6px 0 #0003;
@@ -192,3 +194,4 @@ header h2 { font-size: clamp(1rem, 3vh, 1.4rem); }
 .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 2px solid #ffffff80; }
 .dot.on { background: var(--chalk-yellow); border-color: var(--chalk-yellow); }
 .eq.wrong { color: #ff8787; }
+.message.wrong { color: #ff6b6b; font-weight: bold; }

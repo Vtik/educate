@@ -3,6 +3,7 @@ import { Events } from '../eventBus';
 import type { BoardProps } from '../exercise';
 import { fr } from '../strings.fr';
 import { useDragDrop } from '../useDragDrop';
+import { Message } from './Message';
 import { Tile } from './Tile';
 
 export interface SortProblem {
@@ -37,7 +38,7 @@ export function SortBoard({ problem, bus }: BoardProps<SortProblem>) {
 
   return (
     <div>
-      <p className="message">{done ? fr.bravo : msg || problem.prompt}</p>
+      <Message done={done} prompt={problem.prompt} retry={!!msg} />
       <div className="bins">
         {bins.map((b) => (
           <div key={b.id} className="bin" data-drop={b.id}>

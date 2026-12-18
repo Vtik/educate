@@ -3,6 +3,7 @@ import { Events } from '../eventBus';
 import type { BoardProps } from '../exercise';
 import { fr } from '../strings.fr';
 import { useDragDrop } from '../useDragDrop';
+import { Message } from './Message';
 import { Tile } from './Tile';
 
 export interface SlotProblem {
@@ -57,7 +58,7 @@ export function SlotBoard({ problem, bus }: BoardProps<SlotProblem>) {
 
   return (
     <div>
-      <p className="message">{done ? fr.bravo : msg || problem.prompt}</p>
+      <Message done={done} prompt={problem.prompt} retry={!!msg} />
       {problem.image && <img className="word-img" src={problem.image} alt="" />}
       {problem.hint && <div className="visual">{problem.hint}</div>}
       <div className={`slots ${problem.wide ? 'wide' : ''}`}>

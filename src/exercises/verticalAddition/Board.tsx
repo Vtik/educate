@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Events } from '../../core/eventBus';
 import type { BoardProps } from '../../core/exercise';
+import { Message } from '../../core/boards/Message';
 import { KeyPad } from '../../core/KeyPad';
 import { fr } from '../../core/strings.fr';
 import { type ColumnProblem, solveColumns } from './logic';
@@ -75,9 +76,7 @@ export function Board({ problem, bus }: BoardProps<ColumnProblem>) {
         ))}
       </div>
 
-      <p className="message" aria-live="polite">
-        {done ? fr.bravo : hint || t.prompt(t.columns[step])}
-      </p>
+      <Message done={done} prompt={t.prompt(t.columns[step])} retry={!!hint} />
       <KeyPad mode="digits" onKey={onKey} disabled={done} />
     </div>
   );

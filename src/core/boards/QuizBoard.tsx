@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { Events } from '../eventBus';
 import type { BoardProps } from '../exercise';
 import { KeyPad } from '../KeyPad';
+import { Message } from './Message';
 import { fr } from '../strings.fr';
 
 export interface Question {
@@ -85,9 +86,7 @@ export function QuizBoard({ problem, bus, header }: BoardProps<QuizProblem> & { 
           <span key={i} className={i < answered ? 'dot on' : 'dot'} />
         ))}
       </div>
-      <p className="message" aria-live="polite">
-        {done ? fr.bravo : hint || q.prompt || fr.compute}
-      </p>
+      <Message done={done} prompt={q.prompt || fr.compute} retry={!!hint} />
       <KeyPad mode={problem.keys ?? 'digits'} onKey={onKey} disabled={done || !!pause} />
     </div>
   );

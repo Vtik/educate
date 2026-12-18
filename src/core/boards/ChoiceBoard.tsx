@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react';
 import { Events } from '../eventBus';
 import type { BoardProps } from '../exercise';
 import { fr } from '../strings.fr';
+import { Message } from './Message';
 
 export interface ChoiceProblem {
   prompt: string;
@@ -31,7 +32,7 @@ export function ChoiceBoard({ problem, bus }: BoardProps<ChoiceProblem>) {
 
   return (
     <div>
-      <p className="message">{solved ? fr.bravo : wrong.length ? fr.retry : problem.prompt}</p>
+      <Message done={solved} prompt={problem.prompt} retry={wrong.length > 0} />
       {problem.visual && <div className="visual">{problem.visual}</div>}
       <div className="choices">
         {problem.options.map((o, i) => (

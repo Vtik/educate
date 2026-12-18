@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Events } from '../../core/eventBus';
 import type { BoardProps } from '../../core/exercise';
+import { Message } from '../../core/boards/Message';
 import { KeyPad } from '../../core/KeyPad';
 import { fr } from '../../core/strings.fr';
 import { frSpelling as t } from './strings.fr';
@@ -35,9 +36,7 @@ export function Board({ problem, bus }: BoardProps<Word>) {
           </span>
         ))}
       </div>
-      <p className="message" aria-live="polite">
-        {done ? fr.bravo : hint || problem.phrase || t.prompt}
-      </p>
+      <Message done={done} prompt={problem.phrase || t.prompt} retry={!!hint} />
       <KeyPad mode="letters" onKey={onKey} disabled={done} />
     </div>
   );
