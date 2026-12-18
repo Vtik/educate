@@ -12,7 +12,13 @@ export function App() {
 
   return (
     <main className="app">
-      {screen.name !== 'play' && <h1>{fr.appTitle}</h1>}
+      {screen.name !== 'play' && (
+        <h1>
+          <button type="button" className="home" onClick={() => setScreen({ name: 'categories' })}>
+            {fr.appTitle}
+          </button>
+        </h1>
+      )}
       {screen.name === 'categories' && (
         <CardMenu
           title={fr.pickCategory}
