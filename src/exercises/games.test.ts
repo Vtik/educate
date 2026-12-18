@@ -181,3 +181,24 @@ test('series screens render', async () => {
   const options = { difficulty: 'easy' as const, length: 5, ids: exercises.map((e) => e.id) };
   expect(renderToString(createElement(SeriesScreen, { options, onSettings: noop, onHome: noop }))).toContain('1 / 5');
 });
+
+test('every exercise sits under a known category, ids are unique, no category is empty', async () => {
+  const { categories } = await import('../core/categories');
+  const ids = categories.map((c) => c.id as string);
+  expect(new Set(exercises.map((e) => e.id)).size).toBe(exercises.length);
+  for (const e of exercises) expect(ids, e.id).toContain(e.category);
+  for (const c of categories) expect(exercises.some((e) => e.category === c.id), c.id).toBe(true);
+});
+
+test('patterns: the hidden symbol follows from the repeating unit', async () => {
+  const { makePattern } = await import('./logicGames');
+  for (const d of LEVELS) {
+    for (let i = 0; i < 100; i++) {
+      const { sequence, hidden, period } = makePattern(d);
+      // periodic, and the hidden symbol comes after a full repetition so it can be worked out
+      sequence.forEach((s, k) => k >= period && expect(s).toBe(sequence[k - period]));
+      expect(hidden).toBeGreaterThanOrEqual(period);
+      expect(sequence.length).toBeGreaterThanOrEqual(period * 2);
+    }
+  }
+});

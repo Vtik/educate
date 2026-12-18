@@ -3,7 +3,7 @@ import { clock, oddOneOut } from '../exercises/choiceGames';
 import {
   determiner, fillSentence, HAS_IMAGES, letterCount, matchImage, memoryImages, mysteryWord, oddImage, oddWord, rhyme, sentenceOrder, sortImages, wordCategory,
 } from '../exercises/wordGames';
-import { robot, whereIs } from '../exercises/logicGames';
+import { patterns, robot, whereIs } from '../exercises/logicGames';
 import { memory } from '../exercises/memory';
 import {
   calendar, cents, euroCents, hundredsTensUnits, lengths, monthsOrder, splitNumber, timeUnits, unitChoice, weekDays,
@@ -18,61 +18,66 @@ import { additionTable, multiplicationTable, subtractionTable } from '../exercis
 import { addition, subtraction } from '../exercises/verticalAddition';
 
 // To add an exercise: implement `Exercise` (or reuse a generic board from core/boards) and add it here.
-// Menu order = this order, grouped by category.
+// Menu order = this order. The card an exercise appears under is its `category` (see core/categories.ts);
+// keep similar exercises next to each other.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const exercises: Exercise<any>[] = [
-  // maths
+  // calc: written and mental calculation
   addition,
   subtraction,
   additionTable,
   subtractionTable,
   multiplicationTable,
   fillBlank,
+  doubleHalf,
+  // numbers: counting, comparing, place value
   counting,
   sequence,
-  doubleHalf,
-  money,
-  parity,
+  ordering,
   compare,
+  parity,
   compose,
   decompose,
-  ordering,
-  clock,
   hundredsTensUnits,
   splitNumber,
-  // measures
+  // time
+  clock,
   weekDays,
   monthsOrder,
   calendar,
   timeUnits,
+  // measures and money
   lengths,
   unitChoice,
+  money,
   euroCents,
   cents,
   // letters
+  alphabet,
+  caseMatch,
   spelling,
   missingLetter,
   unscramble,
+  letterCount,
   syllables,
-  alphabet,
-  caseMatch,
+  // words and sentences
   gender,
+  determiner,
   plural,
   rhyme,
   fillSentence,
-  determiner,
   sentenceOrder,
   wordCategory,
-  letterCount,
-  ...(HAS_IMAGES ? [matchImage] : []), // picture games: only once images exist in data/images
+  // images: only once images exist in data/images
+  ...(HAS_IMAGES ? [matchImage, mysteryWord, memoryImages, oddImage, sortImages] : []),
   // logic
-  memory,
   oddOneOut,
   oddWord,
+  colorsShapes,
+  patterns,
+  memory,
   robot,
   whereIs,
   sudoku,
   symmetry,
-  ...(HAS_IMAGES ? [memoryImages, oddImage, sortImages, mysteryWord] : []),
-  colorsShapes,
 ];

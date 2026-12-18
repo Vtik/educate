@@ -25,7 +25,7 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const ORDERING = { easy: { count: 4, max: 20 }, medium: { count: 5, max: 100 }, hard: { count: 6, max: 1000 } };
 
 /** One sign per problem ('<' ascending, '>' descending); it varies from one problem to the next. */
-export const ordering = slots('ordering', 'Range les nombres', '🪜', 'maths', (d) => {
+export const ordering = slots('ordering', 'Range les nombres', '🪜', 'numbers', (d) => {
   const { count, max } = ORDERING[d];
   const nums = sample(range(1, max), count);
   const sign = pick(['<', '>']);
@@ -33,7 +33,7 @@ export const ordering = slots('ordering', 'Range les nombres', '🪜', 'maths', 
   return problem({ prompt: 'Place les nombres pour que les signes soient justes', solution, separator: sign });
 });
 
-export const compare = slots('compare', 'Plus grand, plus petit', '🐊', 'maths', (d) => {
+export const compare = slots('compare', 'Plus grand, plus petit', '🐊', 'numbers', (d) => {
   const max = d === 'easy' ? 20 : d === 'medium' ? 100 : 999;
   const a = int(1, max);
   const b = d !== 'easy' && Math.random() < 0.2 ? a : d === 'hard' ? Math.min(max, Math.max(1, a + int(-15, 15))) : int(1, max);
@@ -44,7 +44,7 @@ export const compare = slots('compare', 'Plus grand, plus petit', '🐊', 'maths
   );
 });
 
-export const compose = slots('compose', 'Compose le nombre', '🧱', 'maths', (d) => {
+export const compose = slots('compose', 'Compose le nombre', '🧱', 'numbers', (d) => {
   const k = d === 'easy' ? 2 : d === 'medium' ? 3 : 4;
   const n = int(10 ** (k - 1), 10 ** k - 1);
   return problem({
@@ -54,7 +54,7 @@ export const compose = slots('compose', 'Compose le nombre', '🧱', 'maths', (d
   });
 });
 
-export const decompose = slots('decompose', 'Décompose le nombre', '✂️', 'maths', (d) => {
+export const decompose = slots('decompose', 'Décompose le nombre', '✂️', 'numbers', (d) => {
   const t = d === 'easy' ? int(5, 10) : d === 'medium' ? int(10, 20) : int(20, 100);
   const a = int(1, t - 1);
   const pair = [a, t - a];

@@ -6,7 +6,7 @@ import { frAddition } from './strings.fr';
 export const addition: Exercise<ColumnProblem> = {
   id: 'addition',
   title: frAddition.title,
-  category: 'maths',
+  category: 'calc',
   icon: '➕',
   generate,
   Board,
@@ -15,7 +15,7 @@ export const addition: Exercise<ColumnProblem> = {
 export const subtraction: Exercise<ColumnProblem> = {
   id: 'subtraction',
   title: frAddition.titleSub,
-  category: 'maths',
+  category: 'calc',
   icon: '➖',
   generate: generateSubtraction,
   Board,

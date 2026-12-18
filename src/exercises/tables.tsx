@@ -34,7 +34,7 @@ function makeTable(id: string, title: string, icon: string, op: Op, firsts: numb
     // key: picking another first number restarts the table (not counted as an answer)
     return <QuizBoard key={first} problem={quiz} bus={bus} header={chips} />;
   }
-  return { id, title, category: 'maths', icon, generate: (d) => ({ first: pick(firsts), seconds: seconds(d) }), Board };
+  return { id, title, category: 'calc', icon, generate: (d) => ({ first: pick(firsts), seconds: seconds(d) }), Board };
 }
 
 export const additionTable = makeTable('additionTable', "Table d'addition", '🧮', '+', range(1, 10));

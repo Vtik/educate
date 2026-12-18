@@ -23,10 +23,14 @@ npm test       # logic tests
   - `MemoryBoard`: flip cards and find pairs.
 - `src/phaser/EffectsScene.ts` is the effects layer, a transparent canvas that covers the board (`PhaserHost`). `step-solved` gives a star burst and `problem-solved` a random celebration (star shower, confetti, rainbow, fireworks, tappable balloons). `wrong-answer` shakes the board with a CSS animation (`PlayScreen`).
 - `src/exercises/` are the games:
-  - Maths: Addition / Soustraction posée (`verticalAddition/`), tables + − × (`tables.tsx`), Compléter le calcul, Compte les objets, Suite de nombres, Double et moitié, La monnaie (`quizGames.ts`), Pairs et impairs (`sortGames.ts`), Plus grand / plus petit, Compose / Décompose le nombre, Range les nombres (`slotGames.ts`), L'heure (`choiceGames.tsx`), Centaines / dizaines / unités et Décompose en c, d, u (`measureGames.ts`).
-  - Mesures (`measureGames.ts`): Les jours de la semaine, Les mois de l'année, Avant / après, Jours / semaines / mois, Mètres et centimètres, Quelle unité ?, Euros et centimes, Les centimes.
-  - Lettres: Épelle le mot (`spelling/`), Lettre manquante (`quizGames.ts`), Remets les lettres, Les syllabes, L'alphabet (`slotGames.ts`), Majuscule / minuscule, Un ou une, Singulier / pluriel (`sortGames.ts`), and from the word list (`wordGames.ts`): Les rimes, Complète la phrase, Le bon petit mot, Remets la phrase, Range par catégorie, Combien de lettres ?.
-  - Logique: Mémoire (`memory.ts`), Trouve l'intrus (`choiceGames.tsx`), Le mot intrus (`wordGames.ts`), Guide le robot and Où est-il ? (`logicGames.ts`, the second on the generic `GridBoard`), Mini-sudoku (`sudoku/`), Symétrie (`symmetry/`), and the picture games (`wordGames.tsx`, only when `data/images` has pictures): Associe le mot à son image (Lettres), Mémoire des images, Trouve l'image intruse, Range les images, Quel est le mot caché ? (Logique), Couleurs et formes (`sortGames.ts`).
+  - Calcul: Addition / Soustraction posée (`verticalAddition/`), tables d'addition, de soustraction et de multiplication (`tables.tsx`), Compléter le calcul, Double et moitié (`quizGames.ts`).
+  - Nombres: Compte les objets, Suite de nombres (`quizGames.ts`), Range les nombres, Plus grand / plus petit, Compose / Décompose le nombre (`slotGames.ts`), Pairs et impairs (`sortGames.ts`), Centaines / dizaines / unités, Décompose en c, d, u (`measureGames.ts`).
+  - Le temps: L'heure (`choiceGames.tsx`), Les jours de la semaine, Les mois de l'année, Avant / après, Jours / semaines / mois (`measureGames.ts`).
+  - Mesures et monnaie: Mètres et centimètres, Quelle unité ?, La monnaie, Euros et centimes, Les centimes (`measureGames.ts`, `quizGames.ts`).
+  - Lettres: L'alphabet, Remets les lettres, Les syllabes (`slotGames.ts`), Majuscule / minuscule (`sortGames.ts`), Épelle le mot (`spelling/`), Lettre manquante (`quizGames.ts`), Combien de lettres ? (`wordGames.tsx`).
+  - Mots et phrases: Un ou une ? / Singulier, pluriel (`sortGames.ts`), Le bon petit mot, Les rimes, Complète la phrase, Remets la phrase, Range par catégorie (`wordGames.tsx`, from `data/words_fr.csv`).
+  - Images (only when `data/images` has pictures, `wordGames.tsx`): Associe le mot à son image, Quel est le mot caché ?, Mémoire des images, Trouve l'image intruse, Range les images.
+  - Logique: Trouve l'intrus (`choiceGames.tsx`), Le mot intrus (`wordGames.tsx`), Couleurs et formes (`sortGames.ts`), Suite de motifs (`logicGames.ts`), Mémoire (`memory.ts`), Guide le robot and Où est-il ? (`logicGames.ts`, the second on the generic `GridBoard`), Mini-sudoku (`sudoku/`), Symétrie (`symmetry/`).
 
 ## Series mode
 
@@ -45,7 +49,7 @@ Keep the full-size originals in `data/images-src/` (git-ignored, named `<n>.png`
 1. Pick the board that fits (or write a new `Board` component that emits events on the `bus` prop: `Events.StepSolved`, `Events.WrongAnswer`, `Events.ProblemSolved`).
 2. Write a `generate(difficulty)` that returns that board's problem, and describe the game: `id`, `title`, `category`, `icon`.
    Example: a new typed game is one `quiz('id', 'Titre', '🎯', 'maths', (d) => ({ before: '2 + 2 =', answer: '4' }))` in `src/exercises/quizGames.ts`.
-3. Add it to `src/core/registry.ts`. Categories (Maths, Mesures, Lettres, Logique) are listed in `src/core/categories.ts`.
+3. Add it to `src/core/registry.ts`. Categories (Calcul, Nombres, Le temps, Mesures et monnaie, Lettres, Mots et phrases, Images, Logique) are listed in `src/core/categories.ts`.
 
 ## French text
 

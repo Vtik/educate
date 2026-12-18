@@ -17,7 +17,7 @@ export function sorting(
 /** Items per level: 4 / 6 / 8. */
 export const count = (d: Difficulty) => (d === 'easy' ? 4 : d === 'medium' ? 6 : 8);
 
-export const parity = sorting('parity', 'Pairs et impairs', '⚖️', 'maths', (d) => {
+export const parity = sorting('parity', 'Pairs et impairs', '⚖️', 'numbers', (d) => {
   const max = d === 'easy' ? 20 : d === 'medium' ? 100 : 999;
   let nums: number[];
   do nums = sample(range(1, max), count(d));
@@ -45,7 +45,7 @@ export const caseMatch = sorting('caseMatch', 'Majuscule, minuscule', '🔤', 'l
 /** Nouns from data/words_fr.csv that take un or une (words with des or du are skipped). */
 const NOUNS = ALL_WORDS.filter((w) => w.determinant === 'un' || w.determinant === 'une');
 
-export const gender = sorting('gender', 'Un ou une ?', '🙋', 'letters', (d) => {
+export const gender = sorting('gender', 'Un ou une ?', '🙋', 'words', (d) => {
   const n = count(d);
   const picked = [...sample(NOUNS.filter((x) => x.determinant === 'un'), n / 2), ...sample(NOUNS.filter((x) => x.determinant === 'une'), n / 2)];
   return {
@@ -60,7 +60,7 @@ export const gender = sorting('gender', 'Un ou une ?', '🙋', 'letters', (d) =>
 
 /** Nouns with their determinant from data/words_fr.csv: "un / une" = one, "des" = several ("du" is skipped). */
 const withDeterminant = (w: (typeof NOUNS)[number]) => `${w.determinant} ${w.word}`;
-export const plural = sorting('plural', 'Singulier, pluriel', '👥', 'letters', (d) => {
+export const plural = sorting('plural', 'Singulier, pluriel', '👥', 'words', (d) => {
   const n = count(d) / 2;
   const many = ALL_WORDS.filter((w) => w.determinant === 'des');
   const items = [

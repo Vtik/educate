@@ -16,17 +16,17 @@ const run = (list: string[], count: number) => {
 
 // ---- Days, weeks, months ------------------------------------------------
 
-export const weekDays = slots('weekDays', 'Les jours de la semaine', '📅', 'measures', (d) =>
+export const weekDays = slots('weekDays', 'Les jours de la semaine', '📅', 'time', (d) =>
   problem({ prompt: 'Range les jours dans l\'ordre', solution: run(DAYS, d === 'easy' ? 4 : d === 'medium' ? 5 : 7) }),
 );
 
-export const monthsOrder = slots('monthsOrder', 'Les mois de l\'année', '🗓️', 'measures', (d) => {
+export const monthsOrder = slots('monthsOrder', 'Les mois de l\'année', '🗓️', 'time', (d) => {
   const count = d === 'easy' ? 4 : d === 'medium' ? 6 : 8;
   const start = int(0, MONTHS.length - count);
   return problem({ prompt: 'Range les mois dans l\'ordre', solution: MONTHS.slice(start, start + count) });
 });
 
-export const calendar = choice('calendar', 'Avant, après', '⏭️', 'measures', (d) => {
+export const calendar = choice('calendar', 'Avant, après', '⏭️', 'time', (d) => {
   const useMonths = d !== 'easy' && Math.random() < 0.5;
   const list = useMonths ? MONTHS : DAYS;
   const noun = useMonths ? 'mois' : 'jour';
@@ -39,7 +39,7 @@ export const calendar = choice('calendar', 'Avant, après', '⏭️', 'measures'
   return withOptions(`${gap} ${after ? 'après' : 'avant'} ${list[i].toLowerCase()} ?`, right, wrong);
 });
 
-export const timeUnits = quiz('timeUnits', 'Jours, semaines, mois', '⏳', 'measures', (d) => {
+export const timeUnits = quiz('timeUnits', 'Jours, semaines, mois', '⏳', 'time', (d) => {
   const prompt = 'Combien ?';
   if (d === 'easy') {
     return {
@@ -133,7 +133,7 @@ const number = (d: Difficulty) => {
   return int(100, 999);
 };
 
-export const hundredsTensUnits = quiz('hundredsTensUnits', 'Centaines, dizaines, unités', '💯', 'maths', (d) => {
+export const hundredsTensUnits = quiz('hundredsTensUnits', 'Centaines, dizaines, unités', '💯', 'numbers', (d) => {
   const n = number(d);
   const h = Math.floor(n / 100);
   const t = Math.floor(n / 10) % 10;
@@ -147,7 +147,7 @@ export const hundredsTensUnits = quiz('hundredsTensUnits', 'Centaines, dizaines,
   return { before: `${n} : chiffre des ${unit} =`, answer: String(digit), prompt: 'Quel est le chiffre ?' };
 });
 
-export const splitNumber = slots('splitNumber', 'Décompose en c, d, u', '🔪', 'maths', (d) => {
+export const splitNumber = slots('splitNumber', 'Décompose en c, d, u', '🔪', 'numbers', (d) => {
   const n = number(d);
   const parts = [Math.floor(n / 100) * 100, (Math.floor(n / 10) % 10) * 10, n % 10];
   const solution = (d === 'easy' ? parts.slice(1) : parts).map(String);

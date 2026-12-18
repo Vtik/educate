@@ -16,13 +16,13 @@ const shares = (w: WordEntry, categories: string[]) => w.categories.some((c) => 
 /** Number of wrong options per level. */
 const WRONG: Record<Difficulty, number> = { easy: 2, medium: 3, hard: 4 };
 
-export const fillSentence = choice('fillSentence', 'Complète la phrase', '✍️', 'letters', (d) => {
+export const fillSentence = choice('fillSentence', 'Complète la phrase', '✍️', 'words', (d) => {
   const target = pick(ALL_WORDS);
   const wrong = sample(ALL_WORDS.filter((w) => !shares(w, target.categories)), WRONG[d]);
   return withOptions('Quel mot manque ?', target.word, wrong.map((w) => w.word), blank(target));
 });
 
-export const determiner = choice('determiner', 'Le bon petit mot', '🏷️', 'letters', (d) => {
+export const determiner = choice('determiner', 'Le bon petit mot', '🏷️', 'words', (d) => {
   const options = d === 'easy' ? ['un', 'une'] : d === 'medium' ? ['un', 'une', 'des'] : ['un', 'une', 'des', 'du'];
   const target = pick(ALL_WORDS.filter((w) => options.includes(w.determinant)));
   return withOptions(`Quel petit mot va devant « ${target.word} » ?`, target.determinant, options.filter((o) => o !== target.determinant));
@@ -35,12 +35,12 @@ const LENGTH: Record<Difficulty, (n: number) => boolean> = {
   medium: (n) => n === 5,
   hard: (n) => n >= 6,
 };
-export const sentenceOrder = slots('sentenceOrder', 'Remets la phrase', '💬', 'letters', (d) => {
+export const sentenceOrder = slots('sentenceOrder', 'Remets la phrase', '💬', 'words', (d) => {
   const solution = pick(SENTENCES.filter((s) => LENGTH[d](s.length)));
   return problem({ prompt: "Remets la phrase dans l'ordre", solution, wide: true });
 });
 
-export const wordCategory = sorting('wordCategory', 'Range par catégorie', '🗂️', 'letters', (d) => {
+export const wordCategory = sorting('wordCategory', 'Range par catégorie', '🗂️', 'words', (d) => {
   const bins = sample(CATEGORIES, d === 'easy' ? 2 : d === 'medium' ? 3 : 4);
   const per = count(d) / bins.length;
   // A word listed under several categories only counts if exactly one of the chosen boxes fits it.
@@ -62,7 +62,7 @@ export const oddWord = choice('oddWord', 'Le mot intrus', '🧐', 'logic', (d) =
 });
 
 /** Needs pictures: it is only registered once data/images has files matching the word list. */
-export const matchImage = choice('matchImage', 'Associe le mot à son image', '🖼️', 'letters', (d) => {
+export const matchImage = choice('matchImage', 'Associe le mot à son image', '🖼️', 'images', (d) => {
   const target = pick(ALL_WORDS.filter((w) => w.image));
   const pool = ALL_WORDS.filter((w) => w !== target && (d === 'hard' ? target.categories.some((c) => w.categories.includes(c)) : !shares(w, target.categories)));
   const wrong = sample(pool, WRONG[d]);
@@ -81,7 +81,7 @@ const RHYME_ENDINGS = [['eau'], ['ier'], ['oire', 'oir'], ['aire', 'ère'], ['is
 const SINGLE_WORDS = ALL_WORDS.filter((w) => /^[a-zàâçéèêëîïôùûœ]+$/.test(w.word));
 const RHYME_GROUPS = RHYME_ENDINGS.map((endings) => SINGLE_WORDS.filter((w) => endings.some((e) => w.word.endsWith(e)))).filter((g) => g.length >= 2);
 
-export const rhyme = choice('rhyme', 'Les rimes', '🎵', 'letters', (d) => {
+export const rhyme = choice('rhyme', 'Les rimes', '🎵', 'words', (d) => {
   const group = pick(RHYME_GROUPS);
   const [target, same] = sample(group, 2);
   const others = sample(RHYME_GROUPS.filter((g) => g !== group), WRONG[d] - 1).map((g) => pick(g).word);
@@ -102,7 +102,7 @@ const pictureOptions = (prompt: string, right: WordEntry, wrong: WordEntry[]): C
 export const memoryImages: Exercise<MemoryProblem> = {
   id: 'memoryImages',
   title: 'Mémoire des images',
-  category: 'logic',
+  category: 'images',
   icon: '🃏',
   Board: MemoryBoard,
   generate: (d) => {
@@ -114,7 +114,7 @@ export const memoryImages: Exercise<MemoryProblem> = {
   },
 };
 
-export const oddImage = choice('oddImage', "Trouve l'image intruse", '🕵️', 'logic', (d) => {
+export const oddImage = choice('oddImage', "Trouve l'image intruse", '🕵️', 'images', (d) => {
   const n = d === 'easy' ? 3 : d === 'medium' ? 4 : 5;
   const category = pick(CATEGORIES.filter((c) => IMAGED.filter((w) => w.categories.includes(c)).length >= n - 1));
   const group = sample(IMAGED.filter((w) => w.categories.includes(category)), n - 1);
@@ -122,7 +122,7 @@ export const oddImage = choice('oddImage', "Trouve l'image intruse", '🕵️', 
   return pictureOptions("Quelle image n'est pas comme les autres ?", intruder, group);
 });
 
-export const sortImages = sorting('sortImages', 'Range les images', '🗂️', 'logic', (d) => {
+export const sortImages = sorting('sortImages', 'Range les images', '🗂️', 'images', (d) => {
   const bins = sample(CATEGORIES, d === 'easy' ? 2 : d === 'medium' ? 3 : 4);
   const items = bins.flatMap((bin) =>
     sample(IMAGED.filter((w) => w.categories.includes(bin) && !shares(w, bins.filter((b) => b !== bin))), 2).map((w) => ({
@@ -136,7 +136,7 @@ export const sortImages = sorting('sortImages', 'Range les images', '🗂️', '
 
 /** The picture is blurred at first and slowly becomes clear (CSS animation); the longer, the harder to wait for. */
 const REVEAL: Record<Difficulty, string> = { easy: '5s', medium: '8s', hard: '12s' };
-export const mysteryWord = choice('mysteryWord', 'Quel est le mot caché ?', '🙈', 'logic', (d) => {
+export const mysteryWord = choice('mysteryWord', 'Quel est le mot caché ?', '🙈', 'images', (d) => {
   const target = pick(IMAGED);
   const wrong = sample(ALL_WORDS.filter((w) => !shares(w, target.categories)), WRONG[d]);
   return withOptions(

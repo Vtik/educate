@@ -42,7 +42,7 @@ function Clock({ h, m }: { h: number; m: number }) {
 const MINUTES: Record<Difficulty, number[]> = { easy: [0], medium: [0, 30], hard: [0, 15, 30, 45] };
 const time = (h: number, m: number) => (m === 0 ? `${h} h` : `${h} h ${m}`);
 
-export const clock = choice('clock', "L'heure", '🕒', 'maths', (d) => {
+export const clock = choice('clock', "L'heure", '🕒', 'time', (d) => {
   const h = int(1, 12);
   const m = pick(MINUTES[d]);
   const wrong = new Set<string>();

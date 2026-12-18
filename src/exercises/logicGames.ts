@@ -1,6 +1,7 @@
 import { GridBoard, type GridProblem } from '../core/boards/GridBoard';
 import type { Difficulty, Exercise } from '../core/exercise';
 import { int, pick, sample, shuffle } from '../core/random';
+import { choice, withOptions } from './choiceGames';
 import { slots } from './slotGames';
 
 /** Logic games on a small grid: each one is a problem generator for a generic board. */
@@ -77,3 +78,44 @@ export const whereIs: Exercise<GridProblem> = {
     return { cols: SIDE, cells, rounds };
   },
 };
+
+// ---- Suite de motifs -------------------------------------------------------
+
+const SYMBOL_SETS = [
+  ['🔴', '🔵', '🟢', '🟡', '🟣', '🟠'],
+  ['🍎', '🍌', '🍇', '🍓', '🍋', '🍊'],
+  ['🐱', '🐶', '🐸', '🐰', '🐻', '🦊'],
+  ['⭐', '🌸', '❤️', '🍀', '🌙', '☀️'],
+];
+/** Repeating units, one letter per symbol: the harder the level, the longer and less regular the unit. */
+const UNITS: Record<Difficulty, string[]> = {
+  easy: ['AB'],
+  medium: ['AAB', 'ABB', 'ABC'],
+  hard: ['AABB', 'ABAC', 'AABC', 'ABCD'],
+};
+
+/**
+ * A pattern repeated at least twice, with one symbol hidden after the first repetition,
+ * so the hidden symbol can always be worked out. Easy and medium hide the last one ("what comes next?").
+ */
+export function makePattern(d: Difficulty) {
+  const unit = pick(UNITS[d]);
+  const letters = [...new Set(unit)];
+  const set = shuffle(pick(SYMBOL_SETS)); // one family of symbols per problem; letters take the first ones
+  const symbols: Record<string, string> = {};
+  letters.forEach((l, i) => (symbols[l] = set[i]));
+  const length = d === 'hard' ? unit.length * 3 : unit.length * 2 + int(1, unit.length);
+  const sequence = Array.from({ length }, (_, i) => symbols[unit[i % unit.length]]);
+  const hidden = d === 'hard' ? int(unit.length, length - 1) : length - 1;
+  return { sequence, hidden, period: unit.length, set };
+}
+
+export const patterns = choice('patterns', 'Suite de motifs', '🔁', 'logic', (d) => {
+  const { sequence, hidden, set } = makePattern(d);
+  const right = sequence[hidden];
+  const inPattern = [...new Set(sequence)].filter((s) => s !== right);
+  const others = set.filter((s) => s !== right && !inPattern.includes(s));
+  const wrong = [...shuffle(inPattern), ...shuffle(others)].slice(0, d === 'easy' ? 2 : d === 'medium' ? 3 : 4);
+  const shown = sequence.map((s, i) => (i === hidden ? '❓' : s)).join(' ');
+  return withOptions(hidden === sequence.length - 1 ? 'Quel motif continue la suite ?' : 'Quel motif manque ?', right, wrong, shown);
+});

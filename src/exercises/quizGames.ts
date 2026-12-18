@@ -24,7 +24,7 @@ export function quiz(
   };
 }
 
-export const fillBlank = quiz('fillBlank', 'Compléter le calcul', '❓', 'maths', (d) => {
+export const fillBlank = quiz('fillBlank', 'Compléter le calcul', '❓', 'calc', (d) => {
   const max = d === 'easy' ? 10 : d === 'medium' ? 20 : 100;
   const c = int(Math.ceil(max / 2), max);
   const a = int(1, c - 1);
@@ -37,12 +37,12 @@ export const fillBlank = quiz('fillBlank', 'Compléter le calcul', '❓', 'maths
 });
 
 const THINGS = ['🍎', '⭐', '🐟', '🎈', '🐱', '🌸', '🚗'];
-export const counting = quiz('counting', 'Compte les objets', '🍎', 'maths', (d) => {
+export const counting = quiz('counting', 'Compte les objets', '🍎', 'numbers', (d) => {
   const n = d === 'easy' ? int(1, 5) : d === 'medium' ? int(3, 10) : int(8, 20);
   return { before: '', visual: pick(THINGS).repeat(n), answer: String(n), prompt: 'Combien y en a-t-il ?' };
 });
 
-export const sequence = quiz('sequence', 'Suite de nombres', '➡️', 'maths', (d) => {
+export const sequence = quiz('sequence', 'Suite de nombres', '➡️', 'numbers', (d) => {
   const down = d === 'hard' && Math.random() < 0.5;
   const step = d === 'easy' ? pick([1, 2]) : d === 'medium' ? pick([2, 5, 10]) : pick([3, 4, 6, 7, 9]);
   const start = down ? int(40, 90) : d === 'easy' ? int(1, 10) : int(0, 30);
@@ -51,7 +51,7 @@ export const sequence = quiz('sequence', 'Suite de nombres', '➡️', 'maths', 
   return { before: `${shown.join(', ')},`, answer: String(start + 3 * dir), prompt: 'Quel est le nombre suivant ?' };
 });
 
-export const doubleHalf = quiz('doubleHalf', 'Double et moitié', '✌️', 'maths', (d) => {
+export const doubleHalf = quiz('doubleHalf', 'Double et moitié', '✌️', 'calc', (d) => {
   if (d === 'easy' || Math.random() < 0.5) {
     const n = int(1, d === 'easy' ? 10 : d === 'medium' ? 25 : 50);
     return { before: `Le double de ${n} =`, answer: String(2 * n) };
@@ -60,7 +60,7 @@ export const doubleHalf = quiz('doubleHalf', 'Double et moitié', '✌️', 'mat
   return { before: `La moitié de ${2 * h} =`, answer: String(h) };
 });
 
-export const money = quiz('money', 'La monnaie', '💶', 'maths', (d) => {
+export const money = quiz('money', 'La monnaie', '💶', 'measures', (d) => {
   const values = d === 'easy' ? [1, 2, 5] : d === 'medium' ? [1, 2, 5, 10] : [1, 2, 5, 10, 20];
   const count = d === 'easy' ? int(2, 3) : int(3, 5);
   const items = Array.from({ length: count }, () => pick(values));
