@@ -42,7 +42,7 @@ export function MemoryBoard({ problem, bus }: BoardProps<MemoryProblem>) {
   return (
     <div>
       <p className="message">{done ? fr.bravo : problem.prompt}</p>
-      <div className="memory" style={{ gridTemplateColumns: `repeat(${cards.length <= 6 ? 3 : 4}, 1fr)` }}>
+      <div className="memory" style={{ gridTemplateColumns: `repeat(${cards.length <= 6 ? 3 : 4}, minmax(0, 1fr))` }}>
         {cards.map((c, i) => {
           const up = flipped.includes(i) || matched.includes(c.pair);
           return (

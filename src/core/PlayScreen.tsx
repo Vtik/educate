@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { bus } from './eventBus';
+import { useEffect, useState } from 'react';
+import { bus, Events } from './eventBus';
 import type { Difficulty, Exercise } from './exercise';
 import { PhaserHost } from './PhaserHost';
 import { fr } from './strings.fr';
@@ -13,11 +13,24 @@ interface PlayScreenProps {
   onBack: () => void;
 }
 
-/** One game: board, mascot, difficulty and counters. Counters live and die with this screen. */
+/** One game: board with its effects layer, difficulty and counters. Counters live and die with this screen. */
 export function PlayScreen({ ex, onBack }: PlayScreenProps) {
   const [diff, setDiff] = useState<Difficulty>('easy');
   const [round, setRound] = useState(() => ({ n: 0, problem: ex.generate('easy') }));
   const score = useScore();
+  const [wobble, setWobble] = useState(false);
+
+  // A wrong answer shakes the board (CSS animation, restarted on every wrong answer).
+  useEffect(() => {
+    const onWrong = () => {
+      setWobble(false);
+      requestAnimationFrame(() => setWobble(true));
+    };
+    bus.on(Events.WrongAnswer, onWrong);
+    return () => {
+      bus.off(Events.WrongAnswer, onWrong);
+    };
+  }, []);
 
   const next = (d = diff) => setRound((r) => ({ n: r.n + 1, problem: ex.generate(d) }));
 
@@ -55,8 +68,8 @@ export function PlayScreen({ ex, onBack }: PlayScreenProps) {
       </header>
 
       <div className="stage">
-        <PhaserHost />
-        <section className="board">
+        <section className={`board ${wobble ? 'wobble' : ''}`} onAnimationEnd={(e) => e.target === e.currentTarget && setWobble(false)}>
+          <PhaserHost />
           <ex.Board key={round.n} problem={round.problem} bus={bus} />
           <button type="button" className="next" onClick={() => next()}>
             {fr.next}

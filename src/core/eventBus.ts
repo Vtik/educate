@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 
-/** Shared channel between React (exercise boards) and Phaser (mascot). */
+/** Shared channel between React (exercise boards) and Phaser (effects layer). */
 export const bus = new Phaser.Events.EventEmitter();
 
 export const Events = {

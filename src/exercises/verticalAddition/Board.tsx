@@ -52,7 +52,7 @@ export function Board({ problem, bus }: BoardProps<ColumnProblem>) {
 
   return (
     <div>
-      <div className="grid" style={{ gridTemplateColumns: `2rem repeat(${cols.length}, 1fr)` }}>
+      <div className="grid" style={{ gridTemplateColumns: `2rem repeat(${cols.length}, minmax(0, 1fr))` }}>
         <span />
         {order.map((i) => (
           <span key={i} className={`head ${i === step ? 'active' : ''}`}>

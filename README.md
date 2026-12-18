@@ -1,6 +1,6 @@
 # Educate
 
-Kid-friendly exercise framework (French UI) built with React, Vite and Phaser 3. React renders the exercise boards; a Phaser mascot reacts through a shared event bus.
+Kid-friendly exercise framework (French UI) built with React, Vite and Phaser 3. React renders the exercise boards; a transparent Phaser layer draws the animations over the exercise through a shared event bus.
 
 ## Run
 
@@ -21,7 +21,7 @@ npm test       # logic tests
   - `SortBoard`: drag items into boxes.
   - `ChoiceBoard`: tap the right option (the visual can be any React node, e.g. a clock).
   - `MemoryBoard`: flip cards and find pairs.
-- `src/phaser/MascotScene.ts` is the mascot. It listens to `step-solved` (jump and stars), `wrong-answer` (wobble) and `problem-solved` (random celebration: spin, dance, grow, confetti, rainbow, fireworks, tappable balloons).
+- `src/phaser/EffectsScene.ts` is the effects layer, a transparent canvas that covers the board (`PhaserHost`). `step-solved` gives a star burst and `problem-solved` a random celebration (star shower, confetti, rainbow, fireworks, tappable balloons). `wrong-answer` shakes the board with a CSS animation (`PlayScreen`).
 - `src/exercises/` are the games:
   - Maths: Addition / Soustraction posée (`verticalAddition/`), tables + − × (`tables.tsx`), Compléter le calcul, Compte les objets, Suite de nombres, Double et moitié, La monnaie (`quizGames.ts`), Pairs et impairs (`sortGames.ts`), Plus grand / plus petit, Compose / Décompose le nombre, Range les nombres (`slotGames.ts`), L'heure (`choiceGames.tsx`), Centaines / dizaines / unités et Décompose en c, d, u (`measureGames.ts`).
   - Mesures (`measureGames.ts`): Les jours de la semaine, Les mois de l'année, Avant / après, Jours / semaines / mois, Mètres et centimètres, Quelle unité ?, Euros et centimes, Les centimes.

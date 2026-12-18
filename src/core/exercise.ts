@@ -12,7 +12,7 @@ export interface BoardProps<P> {
 
 /**
  * Contract every exercise plugin implements.
- * The shell owns difficulty, scoring, the "next problem" button and the mascot;
+ * The shell owns difficulty, scoring, the "next problem" button and the effects;
  * the plugin owns its rules and its board UI.
  */
 export interface Exercise<P = unknown> {

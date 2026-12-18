@@ -50,15 +50,15 @@ header h2 { font-size: clamp(1rem, 3vh, 1.4rem); }
 .link { min-height: 2.6rem; padding: 0 0.5rem; background: none; border: none; text-decoration: underline; color: #5c4630; }
 
 /* menus: paper cards pinned on the wall */
-.menu { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; text-align: center; }
+.menu { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; text-align: center; }
 .menu h2 { margin: 1rem 0; font-size: 1.5rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 760px; margin: 0 auto; }
-.cards.dense { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: clamp(0.7rem, 2.2vh, 1.4rem) 1rem; max-width: 1100px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1.5rem; max-width: 760px; margin: 0 auto; padding: 1rem 0.75rem 0.5rem; }
+.cards.dense { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: clamp(0.7rem, 2.2vh, 1.4rem) 1rem; max-width: 1100px; }
 .dense .card { padding: clamp(0.4rem, 1.6vh, 0.9rem) 0.4rem; font-size: clamp(0.8rem, 2.3vh, 1.1rem); gap: 0.15rem; }
 .dense .card-icon { font-size: clamp(1.6rem, 6vh, 2.8rem); }
 .dense .card::before { top: -0.6rem; font-size: 1rem; }
 .card {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-width: 0; overflow-wrap: anywhere;
   padding: clamp(1rem, 4vh, 2rem) 1rem; border: 2px solid #0002; border-radius: 0.4rem;
   box-shadow: 0 6px 0 #0002; font-size: 1.4rem; font-weight: bold; color: #333;
   transform: rotate(-1.5deg);
@@ -69,11 +69,15 @@ header h2 { font-size: clamp(1rem, 3vh, 1.4rem); }
 .card-icon { font-size: clamp(2.5rem, 10vh, 4rem); }
 
 .stage { position: relative; flex: 1; min-height: 0; display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem; padding-bottom: 1.8rem; }
-.mascot { flex: none; width: min(340px, 38vh); height: min(340px, 38vh); }
+/* effects layer (Phaser canvas) covering the board; taps pass through except on balloons */
+.fx { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.fx canvas { display: block; }
+.wobble { animation: wobble 0.4s ease-in-out; }
+@keyframes wobble { 20% { transform: translateX(-10px) rotate(-0.6deg); } 40% { transform: translateX(10px) rotate(0.6deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
 
 /* the board is a chalkboard in a wooden frame, with a chalk tray */
 .board {
-  position: relative; flex: 1; align-self: center; padding: 0.6rem 1rem;
+  position: relative; flex: 1; min-width: 0; align-self: center; padding: 0.6rem 1rem; container-type: inline-size;
   color: var(--chalk); background: var(--chalkboard);
   border: 12px solid var(--wood); border-radius: 0.5rem;
   box-shadow: inset 0 0 40px #0006, 0 6px 0 #0003;
@@ -100,13 +104,15 @@ header h2 { font-size: clamp(1rem, 3vh, 1.4rem); }
 .message { text-align: center; font-size: clamp(1rem, 2.6vh, 1.5rem); min-height: 1.4em; margin: clamp(0.2rem, 1vh, 0.6rem) 0; }
 
 /* keys look like cream paper tiles */
-.keypad { display: grid; gap: clamp(0.3rem, 0.9vh, 0.6rem); max-width: 26rem; margin: 0 auto; }
-@media (min-width: 700px) { .keypad-letters, .keypad-accents { max-width: 44rem; } .keypad-digits { max-width: 30rem; } }
-.keypad-digits { grid-template-columns: repeat(3, 1fr); }
+.keypad { display: grid; gap: clamp(0.3rem, 0.9vh, 0.6rem); width: 100%; max-width: 26rem; margin: 0 auto; }
+.keypad-letters, .keypad-accents { max-width: 44rem; }
+.keypad-digits { max-width: 30rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .keypad-digits button:last-child { grid-column: 2; }
-.keypad-letters { grid-template-columns: repeat(7, 1fr); }
-.keypad-accents { grid-template-columns: repeat(8, 1fr); margin-top: clamp(0.25rem, 0.9vh, 0.5rem); }
-@media (min-width: 700px) { .keypad-accents { grid-template-columns: repeat(16, 1fr); } }
+.keypad-letters { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+/* accents: 2 rows of 8 on a narrow board, one row of 16 when the board is wide enough for 44 px keys */
+.keypad-accents { grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: clamp(0.25rem, 0.9vh, 0.5rem); }
+@container (min-width: 44rem) { .keypad-accents { grid-template-columns: repeat(16, minmax(0, 1fr)); } }
+.keypad button { min-width: 0; padding: 0; }
 .keypad-accents button { min-height: clamp(2.6rem, 5.5vh, 3.4rem); font-size: clamp(1rem, 2.8vh, 1.5rem); border-radius: 0.5rem; background: #ffe9a8; }
 .keypad button {
   min-height: clamp(2.75rem, 7vh, 4.6rem); font-size: clamp(1.2rem, 3.6vh, 2.2rem); font-weight: bold; font-family: inherit;
@@ -117,7 +123,7 @@ header h2 { font-size: clamp(1rem, 3vh, 1.4rem); }
 .keypad button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #c9b27c; }
 .keypad button:disabled { opacity: 0.5; }
 .next {
-  display: block; margin: clamp(0.4rem, 1.5vh, 1rem) auto 0; padding: clamp(0.6rem, 1.5vh, 1rem) 2rem; min-height: 2.9rem; font-size: clamp(1.05rem, 2.6vh, 1.5rem); font-family: inherit;
+  position: relative; z-index: 3; display: block; margin: clamp(0.4rem, 1.5vh, 1rem) auto 0; padding: clamp(0.6rem, 1.5vh, 1rem) 2rem; min-height: 2.9rem; font-size: clamp(1.05rem, 2.6vh, 1.5rem); font-family: inherit;
   border: none; border-radius: 999px; background: #ff8787; color: #fff; box-shadow: 0 4px 0 #c75b5b;
 }
 
@@ -126,19 +132,6 @@ header h2 { font-size: clamp(1rem, 3vh, 1.4rem); }
 .letters { display: flex; justify-content: center; gap: 0.35rem; flex-wrap: wrap; }
 .letters .cell { width: clamp(2.4rem, 6vh, 4rem); }
 
-@media (max-width: 899px) {
-  .stage { flex-direction: column; justify-content: center; }
-  .board { width: 100%; }
-}
-/* portrait tablet: the mascot stays fully visible above the board */
-@media (min-width: 600px) and (max-width: 899px) {
-  .mascot { width: min(240px, 22vh); height: min(240px, 22vh); }
-}
-/* phone: the mascot sits faintly behind the board */
-@media (max-width: 599px) {
-  .mascot { position: absolute; top: 0; left: 0; right: 0; margin: auto; opacity: 0.25; z-index: 0; pointer-events: none; }
-  .board { z-index: 1; background: #2f5d3aee; }
-}
 
 /* drag & drop (slots, sorting boxes) */
 .slots, .tiles { display: flex; justify-content: center; gap: 0.4rem; margin: clamp(0.4rem, 2vh, 1.2rem) 0; }
