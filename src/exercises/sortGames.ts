@@ -58,22 +58,15 @@ export const gender = sorting('gender', 'Un ou une ?', '🙋', 'letters', (d) =>
   };
 });
 
-const PLURALS = [
-  ['le chat', 'les chats'],
-  ['la fleur', 'les fleurs'],
-  ['un livre', 'des livres'],
-  ['une pomme', 'des pommes'],
-  ['le chien', 'les chiens'],
-  ['la maison', 'les maisons'],
-  ['un arbre', 'des arbres'],
-  ['une voiture', 'des voitures'],
-];
+/** Nouns with their determinant from data/words_fr.csv: "un / une" = one, "des" = several ("du" is skipped). */
+const withDeterminant = (w: (typeof NOUNS)[number]) => `${w.determinant} ${w.word}`;
 export const plural = sorting('plural', 'Singulier, pluriel', '👥', 'letters', (d) => {
-  const n = count(d);
-  const items = sample(PLURALS, n).map((pair, i) =>
-    // half singular, half plural, shuffled below
-    i % 2 ? { label: pair[1], bin: 'plusieurs' } : { label: pair[0], bin: 'un seul' },
-  );
+  const n = count(d) / 2;
+  const many = ALL_WORDS.filter((w) => w.determinant === 'des');
+  const items = [
+    ...sample(NOUNS, n).map((w) => ({ label: withDeterminant(w), bin: 'un seul' })),
+    ...sample(many, n).map((w) => ({ label: withDeterminant(w), bin: 'plusieurs' })),
+  ];
   return {
     prompt: 'Un seul ou plusieurs ?',
     bins: [

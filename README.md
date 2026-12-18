@@ -25,7 +25,7 @@ npm test       # logic tests
 - `src/exercises/` are the games:
   - Maths: Addition / Soustraction posée (`verticalAddition/`), tables + − × (`tables.tsx`), Compléter le calcul, Compte les objets, Suite de nombres, Double et moitié, La monnaie (`quizGames.ts`), Pairs et impairs (`sortGames.ts`), Plus grand / plus petit, Compose / Décompose le nombre, Range les nombres (`slotGames.ts`), L'heure (`choiceGames.tsx`), Centaines / dizaines / unités et Décompose en c, d, u (`measureGames.ts`).
   - Mesures (`measureGames.ts`): Les jours de la semaine, Les mois de l'année, Avant / après, Jours / semaines / mois, Mètres et centimètres, Quelle unité ?, Euros et centimes, Les centimes.
-  - Lettres: Épelle le mot (`spelling/`), Lettre manquante (`quizGames.ts`), Remets les lettres, Les syllabes, L'alphabet (`slotGames.ts`), Majuscule / minuscule, Un ou une, Singulier / pluriel (`sortGames.ts`), Les rimes (`choiceGames.tsx`), and from the word list (`wordGames.ts`): Complète la phrase, Le bon petit mot, Remets la phrase, Range par catégorie, Combien de lettres ?.
+  - Lettres: Épelle le mot (`spelling/`), Lettre manquante (`quizGames.ts`), Remets les lettres, Les syllabes, L'alphabet (`slotGames.ts`), Majuscule / minuscule, Un ou une, Singulier / pluriel (`sortGames.ts`), and from the word list (`wordGames.ts`): Les rimes, Complète la phrase, Le bon petit mot, Remets la phrase, Range par catégorie, Combien de lettres ?.
   - Logique: Mémoire (`memory.ts`), Trouve l'intrus (`choiceGames.tsx`), Le mot intrus (`wordGames.ts`), Couleurs et formes (`sortGames.ts`).
 
 ## Words and images

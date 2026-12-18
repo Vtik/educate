@@ -71,3 +71,17 @@ export const letterCount = quiz('letterCount', 'Combien de lettres ?', '🔠', '
   const { word, image } = pick(WORDS[d]);
   return { before: `${word} :`, after: 'lettres', image, answer: String(word.length), prompt: 'Compte les lettres' };
 });
+/**
+ * Words that end with the same sound, grouped by spelling. Only endings that are always pronounced the same are listed:
+ * a word is picked from a group as the answer, and the wrong options come from the other groups.
+ */
+const RHYME_ENDINGS = [['eau'], ['ier'], ['oire', 'oir'], ['aire', 'ère'], ['ise'], ['eur'], ['ure'], ['ette'], ['ion'], ['ain'], ['ule']];
+const SINGLE_WORDS = ALL_WORDS.filter((w) => /^[a-zàâçéèêëîïôùûœ]+$/.test(w.word));
+const RHYME_GROUPS = RHYME_ENDINGS.map((endings) => SINGLE_WORDS.filter((w) => endings.some((e) => w.word.endsWith(e)))).filter((g) => g.length >= 2);
+
+export const rhyme = choice('rhyme', 'Les rimes', '🎵', 'letters', (d) => {
+  const group = pick(RHYME_GROUPS);
+  const [target, same] = sample(group, 2);
+  const others = sample(RHYME_GROUPS.filter((g) => g !== group), WRONG[d] - 1).map((g) => pick(g).word);
+  return withOptions(`Quel mot rime avec « ${target.word} » ?`, same.word, others);
+});

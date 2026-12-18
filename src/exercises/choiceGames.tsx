@@ -54,23 +54,6 @@ export const clock = choice('clock', "L'heure", '🕒', 'maths', (d) => {
   return withOptions('Quelle heure est-il ?', right, [...wrong], <Clock h={h} m={m} />);
 });
 
-const RHYMES: [string, string][][] = [
-  [['chapeau', '🎩'], ['bateau', '🚢'], ['gâteau', '🎂'], ['manteau', '🧥']],
-  [['ballon', '🎈'], ['mouton', '🐑'], ['citron', '🍋'], ['champignon', '🍄']],
-  [['pain', '🍞'], ['main', '✋'], ['train', '🚂'], ['bain', '🛁']],
-  [['grenouille', '🐸'], ['citrouille', '🎃'], ['nouille', '🍜']],
-  [['fleur', '🌸'], ['cœur', '❤️'], ['peur', '😱'], ['sœur', '👭']],
-  [['chaussette', '🧦'], ['fourchette', '🍴'], ['lunette', '👓']],
-];
-const label = ([word, emoji]: [string, string]) => `${emoji} ${word}`;
-
-export const rhyme = choice('rhyme', 'Les rimes', '🎵', 'letters', (d) => {
-  const group = pick(RHYMES);
-  const [target, same] = sample(group, 2);
-  const others = sample(RHYMES.filter((g) => g !== group).map((g) => pick(g)), d === 'easy' ? 1 : d === 'medium' ? 2 : 3);
-  return withOptions(`Quel mot rime avec ${label(target)} ?`, label(same), others.map(label));
-});
-
 const GROUPS = [
   ['🐱', '🐶', '🐭', '🐰', '🦊', '🐻'],
   ['🍎', '🍌', '🍓', '🍇', '🍊'],

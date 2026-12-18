@@ -1,7 +1,7 @@
 import type { Exercise } from './exercise';
-import { clock, oddOneOut, rhyme } from '../exercises/choiceGames';
+import { clock, oddOneOut } from '../exercises/choiceGames';
 import { ALL_WORDS } from '../data/words';
-import { determiner, fillSentence, letterCount, matchImage, oddWord, sentenceOrder, wordCategory } from '../exercises/wordGames';
+import { determiner, fillSentence, letterCount, matchImage, oddWord, rhyme, sentenceOrder, wordCategory } from '../exercises/wordGames';
 import { memory } from '../exercises/memory';
 import {
   calendar, cents, euroCents, hundredsTensUnits, lengths, monthsOrder, splitNumber, timeUnits, unitChoice, weekDays,
