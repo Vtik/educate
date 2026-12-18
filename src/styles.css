@@ -53,7 +53,9 @@ header h2 { font-size: clamp(1rem, 3svh, 1.4rem); }
 .link { min-height: 2.6rem; padding: 0 0.5rem; background: none; border: none; text-decoration: underline; color: #5c4630; }
 
 /* menus: paper cards pinned on the wall */
-.menu { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; text-align: center; }
+.menu { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; text-align: center; }
+/* only the cards scroll (both ways when needed); the "Retour" link and the title stay in place */
+.cards-scroll { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .menu h2 { margin: 1rem 0; font-size: 1.5rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1.5rem; max-width: 760px; margin: 0 auto; padding: 1rem 0.75rem 0.5rem; }
 .cards.dense { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: clamp(0.7rem, 2.2svh, 1.4rem) 1rem; max-width: 1100px; }

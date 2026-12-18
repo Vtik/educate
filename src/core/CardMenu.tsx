@@ -23,13 +23,15 @@ export function CardMenu({ title, items, onPick, onBack, backLabel }: CardMenuPr
         </button>
       )}
       <h2>{title}</h2>
-      <div className={`cards ${items.length > 6 ? 'dense' : ''}`}>
-        {items.map((it) => (
-          <button key={it.id} type="button" className="card" style={{ background: it.color }} onClick={() => onPick(it.id)}>
-            <span className="card-icon">{it.icon}</span>
-            <span className="card-label">{it.label}</span>
-          </button>
-        ))}
+      <div className="cards-scroll">
+        <div className={`cards ${items.length > 6 ? 'dense' : ''}`}>
+          {items.map((it) => (
+            <button key={it.id} type="button" className="card" style={{ background: it.color }} onClick={() => onPick(it.id)}>
+              <span className="card-icon">{it.icon}</span>
+              <span className="card-label">{it.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );
