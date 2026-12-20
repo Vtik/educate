@@ -240,3 +240,114 @@ fromage;un;Aliments;Je mange du fromage.;wedge of cheese with holes;جُبْن
 beurre;un;Aliments;Je mets du beurre.;block of butter on a plate;زُبْدَة
 confiture;une;Aliments;Je mange de la confiture.;glass jar of strawberry jam;مُرَبَّى
 soupe;une;Aliments;Je mange une soupe.;bowl of vegetable soup;حَسَاء
+chien;un;Animaux;Le chien aboie dans le jardin.;friendly brown dog sitting with its tongue out;كَلْب
+chat;un;Animaux;Le chat dort sur le canapé.;grey tabby cat sitting with a long tail;قِطَّة
+cheval;un;Animaux;Le cheval galope dans le pré.;brown horse with a flowing mane standing in a field;حِصَان
+vache;une;Animaux;La vache donne du lait.;black and white spotted cow standing on grass;بَقَرَة
+mouton;un;Animaux;Le mouton a une laine douce.;fluffy white sheep with a black face;خَرُوف
+cochon;un;Animaux;Le cochon est rose.;pink pig with a curly tail;خِنْزِير
+poule;une;Animaux;La poule pond un oeuf.;brown hen with a red comb standing in a farmyard;دَجَاجَة
+coq;un;Animaux;Le coq chante le matin.;colorful rooster with a red comb and tall tail feathers;دِيك
+canard;un;Animaux;Le canard nage sur la mare.;yellow duck swimming on a pond;بَطَّة
+lapin;un;Animaux;Le lapin mange une carotte.;white rabbit with long ears;أَرْنَب
+souris;une;Animaux;La souris cherche du fromage.;small grey mouse with round ears and a long thin tail;فَأْر
+oiseau;un;Animaux;L’oiseau chante dans l’arbre.;small blue bird perched on a branch;عُصْفُور
+poisson;un;Animaux;Le poisson nage dans l’eau.;orange goldfish swimming in water;سَمَكَة
+tortue;une;Animaux;La tortue avance doucement.;green turtle with a patterned shell;سُلَحْفَاة
+grenouille;une;Animaux;La grenouille saute dans la mare.;green frog sitting on a lily pad;ضِفْدَع
+escargot;un;Animaux;L’escargot a une coquille.;garden snail with a spiral shell and two small antennae;حَلَزُون
+abeille;une;Animaux;L’abeille fait du miel.;striped yellow and black bee with small wings;نَحْلَة
+papillon;un;Animaux;Le papillon vole sur la fleur.;colorful butterfly with open wings;فَرَاشَة
+fourmi;une;Animaux;La fourmi porte une miette.;black ant seen from the side;نَمْلَة
+araignée;une;Animaux;L’araignée tisse sa toile.;spider hanging from a thread in a web;عَنْكَبُوت
+lion;un;Animaux;Le lion rugit fort.;male lion with a big golden mane;أَسَد
+tigre;un;Animaux;Le tigre a des rayures.;orange tiger with black stripes;نَمِر
+éléphant;un;Animaux;L’éléphant a une grande trompe.;grey elephant with a long trunk and big ears;فِيل
+girafe;une;Animaux;La girafe a un long cou.;tall giraffe with spots and a long neck;زَرَافَة
+singe;un;Animaux;Le singe mange une banane.;brown monkey with a long curly tail;قِرْد
+ours;un;Animaux;L’ours dort en hiver.;big brown bear standing on its hind legs;دُبّ
+loup;un;Animaux;Le loup hurle à la lune.;grey wolf with pointed ears and a bushy tail;ذِئْب
+renard;un;Animaux;Le renard a une queue touffue.;orange fox with a white-tipped bushy tail;ثَعْلَب
+chèvre;une;Animaux;La chèvre broute l’herbe.;white goat with small horns and a little beard;مَاعِز
+âne;un;Animaux;L’âne porte un sac.;grey donkey with long ears;حِمَار
+dauphin;un;Animaux;Le dauphin saute hors de l’eau.;grey dolphin leaping out of the sea;دُلْفِين
+serpent;un;Animaux;Le serpent rampe sur le sol.;green snake coiled in a spiral;ثُعْبَان
+chameau;un;Animaux;Le chameau a une bosse.;sand colored camel with one hump;جَمَل
+pingouin;un;Animaux;Le pingouin marche sur la glace.;black and white penguin standing on ice;بَطْرِيق
+ananas;un;Fruits et légumes;Je mange un ananas.;whole pineapple with green spiky leaves;أَنَاناس
+pêche;une;Fruits et légumes;Je mange une pêche.;ripe peach with a leaf;خَوْخَة
+abricot;un;Fruits et légumes;Je mange un abricot.;orange apricot with a small leaf;مِشْمِش
+prune;une;Fruits et légumes;Je cueille une prune.;purple plum with a leaf;بَرْقُوقَة
+melon;un;Fruits et légumes;Je coupe un melon.;round melon cut open showing orange flesh and seeds;شَمَّام
+pastèque;une;Fruits et légumes;Je mange une pastèque.;slice of watermelon with red flesh and black seeds;بَطِّيخَة
+kiwi;un;Fruits et légumes;Je mange un kiwi.;kiwi fruit cut in half showing green flesh and black seeds;كِيوِي
+mangue;une;Fruits et légumes;Je mange une mangue.;ripe orange and red mango;مَانْجُو
+figue;une;Fruits et légumes;Je mange une figue.;purple fig cut in half;تِينَة
+datte;une;Fruits et légumes;Je mange une datte.;brown dates on a small branch;تَمْرَة
+courgette;une;Fruits et légumes;Je coupe une courgette.;long green zucchini;كُوسَة
+aubergine;une;Fruits et légumes;Je cuis une aubergine.;shiny purple eggplant with a green cap;بَاذِنْجَانَة
+poivron;un;Fruits et légumes;Je coupe un poivron.;red bell pepper with a green stem;فِلْفِل
+concombre;un;Fruits et légumes;Je mange un concombre.;long green cucumber;خِيَارَة
+chou;un;Fruits et légumes;Je prépare un chou.;round green cabbage with layered leaves;كُرُنْب
+radis;un;Fruits et légumes;Je croque un radis.;red radish with a white tip and green leaves;فُجْل
+petits pois;des;Fruits et légumes;J’écosse des petits pois.;open green pea pod showing round peas;بَازِلَّاء
+maïs;du;Fruits et légumes;Je mange du maïs.;yellow corn on the cob with green husk;ذُرَة
+champignon;un;Fruits et légumes;Je ramasse un champignon.;brown mushroom with a round cap and white stem;فُطْر
+navet;un;Fruits et légumes;Je cuis un navet.;white and purple turnip with green leaves;لِفْت
+poireau;un;Fruits et légumes;Je lave un poireau.;leek with a white base and long green leaves;كُرَّاث
+citrouille;une;Fruits et légumes;La citrouille est orange.;big round orange pumpkin with a green stem;يَقْطِينَة
+brocoli;un;Fruits et légumes;Je mange un brocoli.;green broccoli with a thick stem;بُرُوكُلِي
+rouge;du;Couleurs;Je peins avec du rouge.;splash of bright red paint;أَحْمَر
+bleu;du;Couleurs;Je peins avec du bleu.;splash of bright blue paint;أَزْرَق
+vert;du;Couleurs;Je peins avec du vert.;splash of bright green paint;أَخْضَر
+jaune;du;Couleurs;Je peins avec du jaune.;splash of bright yellow paint;أَصْفَر
+rose;du;Couleurs;Je peins avec du rose.;splash of pink paint;وَرْدِيّ
+violet;du;Couleurs;Je peins avec du violet.;splash of purple paint;بَنَفْسَجِيّ
+marron;du;Couleurs;Je peins avec du marron.;splash of brown paint;بُنِّيّ
+noir;du;Couleurs;Je peins avec du noir.;splash of black paint;أَسْوَد
+blanc;du;Couleurs;Je peins avec du blanc.;splash of white paint on a grey background;أَبْيَض
+gris;du;Couleurs;Je peins avec du gris.;splash of grey paint;رَمَادِيّ
+turquoise;du;Couleurs;Je peins avec du turquoise.;splash of turquoise paint;فَيْرُوزِيّ
+beige;du;Couleurs;Je peins avec du beige.;splash of beige paint;بِيج
+tête;une;Corps;J’ai mal à la tête.;cartoon child head with hair, eyes, nose and mouth;رَأْس
+main;une;Corps;Je lève la main.;open hand with five fingers;يَد
+pied;un;Corps;J’ai mal au pied.;bare foot with five toes;قَدَم
+bras;un;Corps;Je lève le bras.;child’s arm bent at the elbow;ذِرَاع
+jambe;une;Corps;Je plie la jambe.;child’s leg with knee and foot;سَاق
+genou;un;Corps;Je me suis cogné le genou.;bent knee with a small bandage;رُكْبَة
+doigt;un;Corps;Je montre du doigt.;hand pointing with one index finger;إِصْبَع
+œil;un;Corps;Je ferme un œil.;large open eye with eyelashes and a colored iris;عَيْن
+oreille;une;Corps;J’écoute avec mon oreille.;human ear seen from the side;أُذُن
+nez;un;Corps;Je me mouche le nez.;human nose seen from the front;أَنْف
+bouche;une;Corps;J’ouvre la bouche.;smiling mouth with lips and teeth;فَم
+dent;une;Corps;Je brosse chaque dent.;one white tooth;سِنّ
+cheveux;des;Corps;Je peigne mes cheveux.;head with long brown hair and a comb;شَعْر
+ventre;un;Corps;J’ai mal au ventre.;child holding their belly;بَطْن
+dos;un;Corps;J’ai mal au dos.;child seen from behind with the back visible;ظَهْر
+langue;une;Corps;Je tire la langue.;open mouth with a pink tongue sticking out;لِسَان
+arbre;un;Nature;L’arbre a de grandes branches.;big green tree with a brown trunk;شَجَرَة
+fleur;une;Nature;La fleur sent bon.;red flower with a green stem and leaves;زَهْرَة
+feuille;une;Nature;La feuille tombe de l’arbre.;single green leaf with veins;وَرَقَة
+herbe;une;Nature;Je marche sur l’herbe.;patch of green grass;عُشْب
+soleil;un;Nature;Le soleil brille.;bright yellow sun with rays in a blue sky;شَمْس
+lune;une;Nature;La lune brille la nuit.;white crescent moon in a dark blue night sky;قَمَر
+étoile;une;Nature;Je vois une étoile.;yellow five-pointed star in a dark night sky;نَجْمَة
+nuage;un;Nature;Un nuage passe dans le ciel.;fluffy white cloud in a blue sky;سَحَابَة
+pluie;une;Nature;Je marche sous la pluie.;grey cloud with blue raindrops falling;مَطَر
+neige;une;Nature;Je joue dans la neige.;snowy ground with falling snowflakes;ثَلْج
+montagne;une;Nature;La montagne est très haute.;tall mountain with a snowy peak;جَبَل
+rivière;une;Nature;La rivière coule vers la mer.;blue river flowing between green banks;نَهْر
+mer;une;Nature;Je nage dans la mer.;blue sea with small waves;بَحْر
+forêt;une;Nature;Je me promène dans la forêt.;forest with many green trees;غَابَة
+arc-en-ciel;un;Nature;Un arc-en-ciel apparaît après la pluie.;rainbow with seven colors over green hills;قَوْس قُزَح
+île;une;Nature;L’île est entourée d’eau.;small sandy island with a palm tree in the sea;جَزِيرَة
+docteur;un;Métiers;Le docteur soigne les malades.;friendly doctor in a white coat with a stethoscope;طَبِيب
+boulanger;un;Métiers;Le boulanger fait du pain.;baker in a white hat holding a baguette;خَبَّاز
+pompier;un;Métiers;Le pompier éteint le feu.;firefighter with a red helmet and a hose;رَجُل إِطْفَاء
+policier;un;Métiers;Le policier aide les gens.;police officer in a blue uniform and cap;شُرْطِيّ
+fermier;un;Métiers;Le fermier nourrit les animaux.;farmer with a straw hat and a pitchfork;فَلَّاح
+pilote;un;Métiers;Le pilote conduit l’avion.;airplane pilot in uniform with a cap;طَيَّار
+cuisinier;un;Métiers;Le cuisinier prépare le repas.;cook in a tall white hat stirring a pot;طَبَّاخ
+facteur;un;Métiers;Le facteur apporte le courrier.;mail carrier with a bag full of letters;سَاعِي الْبَرِيد
+peintre;un;Métiers;Le peintre peint le mur.;painter with a brush and a paint roller;رَسَّام
+infirmière;une;Métiers;L’infirmière met un pansement.;nurse in a uniform holding a bandage;مُمَرِّضَة

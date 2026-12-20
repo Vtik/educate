@@ -13,6 +13,10 @@ const force = args.includes('--force');
 const before = args.includes('--before') ? new Date(args[args.indexOf('--before') + 1]) : null;
 const limit = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) : Infinity;
 
+// --under-kb N: régénère uniquement les fichiers existants plus petits que N Ko (1 Ko = 1024 octets)
+const underKb = args.includes('--under-kb') ? Number(args[args.indexOf('--under-kb') + 1]) : 0;
+const seed = args.includes('--seed') ? Number(args[args.indexOf('--seed') + 1]) : 4;
+
 fs.mkdirSync(OUT, { recursive: true });
 const lines = fs.readFileSync(CSV, 'utf8').split(/\r?\n/);
 const cache = new Map();
@@ -24,14 +28,16 @@ for (let i = 1; i < lines.length && done < limit; i++) {
   const text = lines[i].split(';')[5]?.trim();
   if (!text) continue;
   const file = path.join(OUT, `${i + 1}.wav`);
-  if (!force && fs.existsSync(file) && !(before && fs.statSync(file).mtime < before)) continue;
+  if (underKb) {
+    if (!fs.existsSync(file) || fs.statSync(file).size >= underKb * 1024) continue;
+  } else if (!force && fs.existsSync(file) && !(before && fs.statSync(file).mtime < before)) continue;
   try {
     let buf = cache.get(text);
     if (!buf) {
       const res = await fetch(URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, speed: 0.5, keep_tashkeel: true, seed: 4, cfg_strength: 4, nfe_step: 32, sway_sampling_coef: -1 }),
+        body: JSON.stringify({ text, speed: 0.5, keep_tashkeel: true, seed, cfg_strength: 4, nfe_step: 32, sway_sampling_coef: -1 }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       buf = Buffer.from(await res.arrayBuffer());
