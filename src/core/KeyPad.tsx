@@ -18,7 +18,7 @@ export function KeyPad({ mode, onKey, disabled }: KeyPadProps) {
   const keys = mode === 'digits' ? DIGITS : mode === 'arabic' ? ARABIC_KEYS : LETTERS;
   const key = (k: string) => (
     <button key={k} type="button" aria-label={k === ' ' ? 'espace' : k} disabled={disabled} onClick={() => onKey(k)}>
-      {ARABIC_MARKS.includes(k) ? '\u25CC' + k : keyLabel(k)}
+      {ARABIC_MARKS.includes(k) ? '\u0640' + k : keyLabel(k)}
     </button>
   );
   return (

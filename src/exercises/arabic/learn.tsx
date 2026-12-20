@@ -3,11 +3,15 @@ import { splitLetters } from '../../core/arabic';
 import type { Difficulty, Exercise } from '../../core/exercise';
 import { pick, sample, shuffle } from '../../core/random';
 import { ARABIC_WORDS } from '../../data/words_ar';
+import type { ChoiceProblem } from '../../core/boards/ChoiceBoard';
 import { choice, withOptions } from '../choiceGames';
 import { LETTERS, FAMILIES, form, joins, others, pool, type Place } from './letters';
 
 /** Games that teach the Arabic letters: their name, their first place in words, their forms and their dots. */
 const WRONG: Record<Difficulty, number> = { easy: 2, medium: 3, hard: 4 };
+
+/** Options that are Arabic letters or forms are shown larger. */
+const arabic = (p: ChoiceProblem): ChoiceProblem => ({ ...p, arabic: true });
 
 const big = (text: string) => (
   <span className="ar-big" dir="rtl">
@@ -36,7 +40,7 @@ export const arabicLetterName = choice('arabicLetterName', 'Le nom des lettres a
   const wrong = sample(letters.filter((l) => l !== target), WRONG[d]);
   return Math.random() < 0.5
     ? withOptions("Comment s'appelle cette lettre ?", target.name, wrong.map((l) => l.name), big(target.letter))
-    : withOptions(`Quelle lettre s'appelle « ${target.name} » ?`, target.letter, wrong.map((l) => l.letter));
+    : arabic(withOptions(`Quelle lettre s'appelle « ${target.name} » ?`, target.letter, wrong.map((l) => l.letter)));
 });
 
 const FIRST = ARABIC_WORDS.map((w) => ({ ...w, first: splitLetters(w.bare)[0] })).filter((w) => LETTERS.some((l) => l.letter === w.first));
@@ -44,14 +48,16 @@ const FIRST = ARABIC_WORDS.map((w) => ({ ...w, first: splitLetters(w.bare)[0] })
 export const arabicFirstLetter = choice('arabicFirstLetter', 'Première lettre du mot', '🔠', 'arabic', (d) => {
   const w = pick(FIRST);
   const wrong = others(w.first, pool(d).map((l) => l.letter), WRONG[d], d === 'hard');
-  return withOptions(
-    'Par quelle lettre commence ce mot ?',
-    w.first,
-    wrong,
-    <>
-      {w.image && <img className="word-img" src={w.image} alt="" />}
-      {big(d === 'hard' ? w.word : w.bare)}
-    </>,
+  return arabic(
+    withOptions(
+      'Par quelle lettre commence ce mot ?',
+      w.first,
+      wrong,
+      <>
+        {w.image && <img className="word-img" src={w.image} alt="" />}
+        {big(d === 'hard' ? w.word : w.bare)}
+      </>,
+    ),
   );
 });
 
@@ -64,14 +70,16 @@ export const arabicForms = choice('arabicForms', 'Les formes des lettres', '🔗
     .filter((l) => place === 'final' || joins(l));
   const target = pick(candidates);
   const wrong = others(target, candidates, WRONG[d], d === 'hard');
-  return Math.random() < 0.5
-    ? withOptions('Quelle est cette lettre ?', target, wrong, big(form(target, place)))
-    : withOptions(
-        `Comment s'écrit cette lettre ${PLACE_NAME[place]} d'un mot ?`,
-        form(target, place),
-        wrong.map((l) => form(l, place)),
-        big(target),
-      );
+  return arabic(
+    Math.random() < 0.5
+      ? withOptions('Quelle est cette lettre ?', target, wrong, big(form(target, place)))
+      : withOptions(
+          `Comment s'écrit cette lettre ${PLACE_NAME[place]} d'un mot ?`,
+          form(target, place),
+          wrong.map((l) => form(l, place)),
+          big(target),
+        ),
+  );
 });
 
 export const arabicDots = choice('arabicDots', 'Les points des lettres', '⚫', 'arabic', (d) => {
@@ -83,5 +91,5 @@ export const arabicDots = choice('arabicDots', 'Les points des lettres', '⚫', 
     return withOptions('Quels points a cette lettre ?', target.dots, wrong.map((x) => x.dots), big(target.letter));
   }
   const prompt = target.dots === 'aucun point' ? "Laquelle n'a aucun point ?" : `Laquelle a ${target.dots} ?`;
-  return withOptions(prompt, target.letter, wrong.map((x) => x.letter));
+  return arabic(withOptions(prompt, target.letter, wrong.map((x) => x.letter)));
 });

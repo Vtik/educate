@@ -1,6 +1,6 @@
 import csv from '../../data/words_fr.csv?raw';
 
-/** One row of data/words_fr.csv (columns: mot;determinant;categorie;phrase; any further column is ignored). */
+/** One row of data/words_fr.csv (columns: mot;determinant;categorie;phrase;indice_en;mot_ar; indice_en only feeds image generation). */
 export interface WordEntry {
   word: string;
   determinant: string;
@@ -9,6 +9,10 @@ export interface WordEntry {
   categories: string[];
   /** Example sentence containing the word. */
   phrase: string;
+  /** Arabic word with diacritics (column mot_ar), when the CSV has one. */
+  arabic?: string;
+  /** URL of data/audio_ar/<line number>.wav: the spoken Arabic word of the same row. */
+  audio?: string;
   /** URL of data/images/<line number>.png (or jpg, webp, svg, gif) when the file exists. */
   image?: string;
 }
@@ -24,6 +28,10 @@ const imageByLine = new Map(
   Object.entries(imageUrls).map(([path, url]) => [Number(path.split('/').pop()!.replace(/\.[^.]+$/, '')), url]),
 );
 
+// Same naming for the spoken Arabic words: data/audio_ar/<line number>.wav.
+const audioUrls = import.meta.glob('../../data/audio_ar/*.wav', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const audioByLine = new Map(Object.entries(audioUrls).map(([path, url]) => [Number(path.split('/').pop()!.replace(/\.wav$/, '')), url]));
+
 /** Parses the CSV text; a word listed in several categories is kept once (first row wins, any of its rows may hold the image). */
 export function parseWords(text: string): WordEntry[] {
   const words = new Map<string, WordEntry>();
@@ -31,14 +39,17 @@ export function parseWords(text: string): WordEntry[] {
     .replace(/^\uFEFF/, '')
     .split(/\r?\n/)
     .forEach((line, i) => {
-      const [word, determinant, category, phrase] = line.split(';'); // later columns (indice_en) are ignored
+      const [word, determinant, category, phrase, , arabic] = line.split(';');
       if (i === 0 || !word) return;
       const image = imageByLine.get(i + 1);
+      const ar = arabic?.trim() || undefined;
+      const audio = ar ? audioByLine.get(i + 1) : undefined;
       const known = words.get(word);
       if (known) {
         known.image ??= image;
+        if (!known.arabic && ar) Object.assign(known, { arabic: ar, audio });
         if (!known.categories.includes(category)) known.categories.push(category);
-      } else words.set(word, { word, determinant, category, categories: [category], phrase, image });
+      } else words.set(word, { word, determinant, category, categories: [category], phrase, image, arabic: ar, audio });
     });
   return [...words.values()];
 }

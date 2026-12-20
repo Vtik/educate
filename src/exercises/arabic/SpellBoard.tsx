@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { splitLetters } from '../../core/arabic';
+import { AudioButton } from '../../core/AudioButton';
 import { Events } from '../../core/eventBus';
 import type { BoardProps } from '../../core/exercise';
 import { Message } from '../../core/boards/Message';
@@ -10,6 +11,9 @@ export interface ArabicSpell {
   word: string;
   fr: string;
   image?: string;
+  /** Spoken word; shown as a speaker button when `listen` is set (dictation). */
+  audio?: string;
+  listen?: boolean;
 }
 
 /** Type an Arabic word letter by letter; a letter's diacritics are typed right after it, in any order. */
@@ -41,6 +45,7 @@ export function SpellBoard({ problem, bus }: BoardProps<ArabicSpell>) {
 
   return (
     <div>
+      {problem.listen && problem.audio && <AudioButton src={problem.audio} />}
       {problem.image && <img className="word-img" src={problem.image} alt="" />}
       <div className="letters" dir="rtl">
         {clusters.map((c, i) => (
@@ -49,7 +54,7 @@ export function SpellBoard({ problem, bus }: BoardProps<ArabicSpell>) {
           </span>
         ))}
       </div>
-      <Message done={done} prompt={`Écris en arabe : « ${problem.fr} »`} retry={wrong} />
+      <Message done={done} prompt={problem.listen ? 'Écoute et écris le mot en arabe' : `Écris en arabe : « ${problem.fr} »`} retry={wrong} />
       <KeyPad mode="arabic" onKey={onKey} disabled={done} />
     </div>
   );

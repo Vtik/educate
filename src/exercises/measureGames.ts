@@ -149,7 +149,7 @@ export const hundredsTensUnits = quiz('hundredsTensUnits', 'Centaines, dizaines,
 
 export const splitNumber = slots('splitNumber', 'Décompose en c, d, u', '🔪', 'numbers', (d) => {
   const n = number(d);
-  const parts = [Math.floor(n / 100) * 100, (Math.floor(n / 10) % 10) * 10, n % 10];
+  const parts = [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10];
   const solution = (d === 'easy' ? parts.slice(1) : parts).map(String);
   return problem({
     prompt: 'Glisse les bonnes valeurs',

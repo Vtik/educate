@@ -10,13 +10,13 @@ const LENGTHS: Record<Difficulty, [number, number]> = { easy: [2, 4], medium: [5
 
 const wordFor = (d: Difficulty): ArabicSpell => {
   const [min, max] = LENGTHS[d];
-  const { word, bare, fr, image } = pick(
+  const { word, bare, fr, image, audio } = pick(
     ARABIC_WORDS.filter((w) => {
       const n = splitLetters(w.bare).length;
       return n >= min && n <= max;
     }),
   );
-  return { word: d === 'hard' ? word : bare, fr, image };
+  return { word: d === 'hard' ? word : bare, fr, image, audio };
 };
 
 export const arabicSpelling: Exercise<ArabicSpell> = {
@@ -39,3 +39,16 @@ export const arabicAlphabet = slots('arabicAlphabet', "L'alphabet arabe", '🌙'
   const idx = d === 'hard' ? sample(range(0, ARABIC_ALPHABET.length - 1), len).sort((x, y) => x - y) : range(start, start + len - 1);
   return problem({ prompt: "Mets les lettres dans l'ordre de l'alphabet arabe", solution: idx.map((i) => ARABIC_ALPHABET[i]), rtl: true });
 });
+
+/** Hear the word, then type it: the picture helps at the easy level only. */
+export const arabicDictation: Exercise<ArabicSpell> = {
+  id: 'arabicDictation',
+  title: 'Dictée en arabe',
+  category: 'arabic',
+  icon: '🎧',
+  generate: (d) => {
+    const p = wordFor(d);
+    return { ...p, listen: true, image: d === 'easy' ? p.image : undefined };
+  },
+  Board: SpellBoard,
+};

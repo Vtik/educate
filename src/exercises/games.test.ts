@@ -41,7 +41,7 @@ test('all registered games generate valid problems', () => {
         } else if ('cards' in p) {
           const m = p as MemoryProblem;
           for (const c of m.cards) expect(m.cards.filter((x) => x.pair === c.pair), ex.id).toHaveLength(2);
-        } else if (!['a', 'seconds', 'word', 'rounds', 'puzzle', 'half'].some((k) => k in p)) {
+        } else if (!['a', 'seconds', 'word', 'rounds', 'puzzle', 'half', 'digits'].some((k) => k in p)) {
           throw new Error(`${ex.id}: unknown problem shape`);
         }
       }
@@ -73,12 +73,25 @@ test('decompose accepts any pair adding up to the target, and only those', () =>
   }
 });
 
-test('splitNumber parts add up to the number shown', () => {
+test('blocks: target digits rebuild the number', () => {
+  const b = exercises.find((e) => e.id === 'blocks')!;
+  for (const d of LEVELS) {
+    for (let i = 0; i < 100; i++) {
+      const p = b.generate(d) as { n: number; digits: number[] };
+      expect(p.digits[0] * 100 + p.digits[1] * 10 + p.digits[2]).toBe(p.n);
+      expect(p.n).toBeGreaterThan(10);
+    }
+  }
+});
+
+test('splitNumber gives single digits that rebuild the number shown', () => {
   const split = exercises.find((e) => e.id === 'splitNumber')!;
   for (const d of LEVELS) {
     for (let i = 0; i < 100; i++) {
       const p = split.generate(d) as SlotProblem;
-      expect(p.solution.reduce((s, v) => s + Number(v), 0)).toBe(Number(p.before!.replace(' =', '')));
+      p.solution.forEach((v) => expect(v).toMatch(/^\d$/));
+      const shown = Number(p.before!.replace(' =', ''));
+      expect(p.solution.reduce((s, v, k) => s + Number(v) * 10 ** (p.solution.length - 1 - k), 0)).toBe(shown % 10 ** p.solution.length);
     }
   }
 });
@@ -233,6 +246,16 @@ test('arabic letters: 28 unique names, every letter of the alphabet, unique dots
 test('arabic learning games generate valid problems at every level', () => {
   for (const id of ['arabicLetterMemory', 'arabicLetterName', 'arabicFirstLetter', 'arabicForms', 'arabicDots']) {
     const ex = exercises.find((e) => e.id === id)!;
+    for (const d of LEVELS) for (let i = 0; i < 200; i++) expect(() => ex.generate(d), `${id} ${d}`).not.toThrow();
+  }
+});
+
+test('arabic audio: every Arabic word has a sound file and the listening games generate valid problems', async () => {
+  const { ARABIC_ENTRIES } = await import('../data/words_ar');
+  expect(ARABIC_ENTRIES.filter((w) => !w.audio).map((w) => w.fr)).toEqual([]);
+  for (const id of ['arabicListenImage', 'arabicListenWord', 'arabicListenFrench', 'arabicDictation']) {
+    const ex = exercises.find((e) => e.id === id)!;
+    expect(ex, id).toBeDefined();
     for (const d of LEVELS) for (let i = 0; i < 200; i++) expect(() => ex.generate(d), `${id} ${d}`).not.toThrow();
   }
 });
