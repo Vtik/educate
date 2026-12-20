@@ -1,7 +1,7 @@
 import type { Exercise } from './exercise';
 import { arabicAlphabet, arabicDictation, arabicSpelling, arabicUnscramble } from '../exercises/arabic';
 import { arabicListenFrench, arabicListenImage, arabicListenWord, HAS_AUDIO } from '../exercises/arabic/listen';
-import { arabicDots, arabicFirstLetter, arabicForms, arabicLetterMemory, arabicLetterName } from '../exercises/arabic/learn';
+import { arabicColors, arabicDots, arabicFirstLetter, arabicForms, arabicLetterMemory, arabicLetterName } from '../exercises/arabic/learn';
 import { blocks } from '../exercises/blocks';
 import { clock, oddOneOut } from '../exercises/choiceGames';
 import {
@@ -81,6 +81,7 @@ export const exercises: Exercise<any>[] = [
   arabicFirstLetter,
   arabicForms,
   arabicDots,
+  arabicColors,
   ...(HAS_AUDIO ? [arabicListenImage, arabicListenWord, arabicListenFrench, arabicDictation] : []),
   arabicAlphabet,
   arabicSpelling,

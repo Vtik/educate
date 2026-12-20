@@ -11,8 +11,9 @@ export interface ArabicSpell {
   word: string;
   fr: string;
   image?: string;
-  /** Spoken word; shown as a speaker button when `listen` is set (dictation). */
+  /** Spoken word, shown as a speaker button. */
   audio?: string;
+  /** Dictation: the word is only heard, the prompt says so. */
   listen?: boolean;
 }
 
@@ -45,8 +46,10 @@ export function SpellBoard({ problem, bus }: BoardProps<ArabicSpell>) {
 
   return (
     <div>
-      {problem.listen && problem.audio && <AudioButton src={problem.audio} />}
-      {problem.image && <img className="word-img" src={problem.image} alt="" />}
+      <div className="clue">
+        {problem.audio && <AudioButton src={problem.audio} />}
+        {problem.image && <img className="word-img" src={problem.image} alt="" />}
+      </div>
       <div className="letters" dir="rtl">
         {clusters.map((c, i) => (
           <span key={i} className={`cell ${i === pos ? 'active' : ''}`}>

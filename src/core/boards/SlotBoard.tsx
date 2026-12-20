@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react';
+import { AudioButton } from '../AudioButton';
 import { Events } from '../eventBus';
 import type { BoardProps } from '../exercise';
 import { fr } from '../strings.fr';
@@ -12,6 +13,8 @@ export interface SlotProblem {
   hint?: string;
   /** Picture shown above the slots (URL). */
   image?: string;
+  /** Spoken word shown as a speaker button above the slots. */
+  audio?: string;
   /** Shuffled tiles to drag (may include distractors). Identical values are interchangeable. */
   tiles: string[];
   /** Expected content of the slots, left to right. */
@@ -61,6 +64,7 @@ export function SlotBoard({ problem, bus }: BoardProps<SlotProblem>) {
   return (
     <div>
       <Message done={done} prompt={problem.prompt} retry={!!msg} />
+      {problem.audio && <AudioButton src={problem.audio} />}
       {problem.image && <img className="word-img" src={problem.image} alt="" />}
       {problem.hint && <div className={`visual ${problem.hint.includes('\n') ? 'grid-text' : ''}`}>{problem.hint}</div>}
       <div className={`slots ${problem.wide ? 'wide' : ''}`} dir={problem.rtl ? 'rtl' : undefined}>

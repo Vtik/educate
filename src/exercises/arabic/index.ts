@@ -29,8 +29,8 @@ export const arabicSpelling: Exercise<ArabicSpell> = {
 };
 
 export const arabicUnscramble = slots('arabicUnscramble', 'Remets les lettres arabes', '🧩', 'arabic', (d) => {
-  const { word, fr, image } = wordFor(d);
-  return problem({ prompt: `Remets les lettres de « ${fr} » dans l'ordre`, image, solution: splitLetters(word), rtl: true });
+  const { word, fr, image, audio } = wordFor(d);
+  return problem({ prompt: `Remets les lettres de « ${fr} » dans l'ordre`, image, audio, solution: splitLetters(word), rtl: true });
 });
 
 export const arabicAlphabet = slots('arabicAlphabet', "L'alphabet arabe", '🌙', 'arabic', (d) => {

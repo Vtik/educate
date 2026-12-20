@@ -292,3 +292,8 @@ header h2 { font-size: clamp(1rem, 3svh, 1.4rem); }
 }
 .speaker { display: block; margin: 0 auto; padding: 0.3em 0.6em; font-size: clamp(2rem, 8svh, 4rem); line-height: 1; border: none; border-radius: 1rem; background: #ffe9a8; box-shadow: 0 4px 0 #c9b27c; cursor: pointer; }
 .speaker:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9b27c; }
+.clue { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+.clue .speaker { margin: 0; font-size: clamp(1.8rem, 6svh, 3rem); }
+.clue .word-img { margin: 0; }
+
+.swatch { display: block; width: clamp(4rem, 14svh, 7rem); height: clamp(4rem, 14svh, 7rem); margin: 0 auto; border-radius: 50%; border: 4px solid #ffffffaa; }
