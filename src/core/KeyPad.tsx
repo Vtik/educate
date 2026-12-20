@@ -1,5 +1,7 @@
+import { ARABIC_KEYS, ARABIC_MARKS } from './arabic';
+
 interface KeyPadProps {
-  mode: 'digits' | 'letters';
+  mode: 'digits' | 'letters' | 'arabic';
   onKey: (key: string) => void;
   disabled?: boolean;
 }
@@ -13,15 +15,22 @@ const keyLabel = (k: string) => (k === ' ' ? '␣' : k);
 
 /** Large touch-friendly pad, reusable by any exercise. Letters mode adds accented, hyphen, apostrophe and space keys. */
 export function KeyPad({ mode, onKey, disabled }: KeyPadProps) {
-  const keys = mode === 'digits' ? DIGITS : LETTERS;
+  const keys = mode === 'digits' ? DIGITS : mode === 'arabic' ? ARABIC_KEYS : LETTERS;
   const key = (k: string) => (
     <button key={k} type="button" aria-label={k === ' ' ? 'espace' : k} disabled={disabled} onClick={() => onKey(k)}>
-      {keyLabel(k)}
+      {ARABIC_MARKS.includes(k) ? '\u25CC' + k : keyLabel(k)}
     </button>
   );
   return (
     <>
-      <div className={`keypad keypad-${mode}`}>{keys.map(key)}</div>
+      <div className={`keypad ${mode === 'arabic' ? 'keypad-letters keypad-arabic' : `keypad-${mode}`}`} dir={mode === 'arabic' ? 'rtl' : undefined}>
+        {keys.map(key)}
+      </div>
+      {mode === 'arabic' && (
+        <div className="keypad keypad-accents keypad-marks" dir="rtl">
+          {ARABIC_MARKS.map(key)}
+        </div>
+      )}
       {mode === 'letters' && <div className="keypad keypad-accents">{EXTRA.map(key)}</div>}
     </>
   );

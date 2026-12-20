@@ -202,3 +202,37 @@ test('patterns: the hidden symbol follows from the repeating unit', async () => 
     }
   }
 });
+
+test('arabic: a letter and its diacritics are one unit', async () => {
+  const { splitLetters, stripMarks } = await import('../core/arabic');
+  expect(splitLetters('سِكِّين')).toHaveLength(4);
+  expect(splitLetters('بَيْضَة')).toHaveLength(4);
+  expect(stripMarks('سِكِّين')).toBe('سكين');
+});
+
+test('arabic: every character of every word is on the keypad and each level has words', async () => {
+  const { ARABIC_KEYS, ARABIC_MARKS } = await import('../core/arabic');
+  const { ARABIC_WORDS } = await import('../data/words_ar');
+  const pad = new Set([...ARABIC_KEYS, ...ARABIC_MARKS]);
+  expect(ARABIC_WORDS.length).toBeGreaterThan(40);
+  for (const w of ARABIC_WORDS) for (const ch of w.word) expect(pad.has(ch), `${w.fr}: U+${ch.codePointAt(0)!.toString(16)}`).toBe(true);
+  for (const id of ['arabicSpelling', 'arabicUnscramble']) {
+    const ex = exercises.find((e) => e.id === id)!;
+    for (const d of LEVELS) expect(() => ex.generate(d), `${id} ${d}`).not.toThrow();
+  }
+});
+
+test('arabic letters: 28 unique names, every letter of the alphabet, unique dots within a family', async () => {
+  const { LETTERS, FAMILIES } = await import('./arabic/letters');
+  const { ARABIC_ALPHABET } = await import('../core/arabic');
+  expect(new Set(LETTERS.map((l) => l.name)).size).toBe(28);
+  expect(LETTERS.map((l) => l.letter).sort()).toEqual([...ARABIC_ALPHABET].sort());
+  for (const f of FAMILIES) expect(new Set(f.map((x) => x.dots)).size).toBe(f.length);
+});
+
+test('arabic learning games generate valid problems at every level', () => {
+  for (const id of ['arabicLetterMemory', 'arabicLetterName', 'arabicFirstLetter', 'arabicForms', 'arabicDots']) {
+    const ex = exercises.find((e) => e.id === id)!;
+    for (const d of LEVELS) for (let i = 0; i < 200; i++) expect(() => ex.generate(d), `${id} ${d}`).not.toThrow();
+  }
+});

@@ -25,6 +25,8 @@ export interface SlotProblem {
   after?: string;
   /** Long tokens (words of a sentence): slots wrap and are as wide as the token they expect. */
   wide?: boolean;
+  /** Right-to-left slots (Arabic): the first slot is on the right. */
+  rtl?: boolean;
   /** Custom rule when several arrangements are valid; default: value equals solution[slot]. */
   accept?: (placed: (string | null)[], slot: number, value: string) => boolean;
 }
@@ -61,7 +63,7 @@ export function SlotBoard({ problem, bus }: BoardProps<SlotProblem>) {
       <Message done={done} prompt={problem.prompt} retry={!!msg} />
       {problem.image && <img className="word-img" src={problem.image} alt="" />}
       {problem.hint && <div className={`visual ${problem.hint.includes('\n') ? 'grid-text' : ''}`}>{problem.hint}</div>}
-      <div className={`slots ${problem.wide ? 'wide' : ''}`}>
+      <div className={`slots ${problem.wide ? 'wide' : ''}`} dir={problem.rtl ? 'rtl' : undefined}>
         {before && <span className="sign">{before}</span>}
         {placed.map((v, i) => (
           <Fragment key={i}>

@@ -136,6 +136,9 @@ header h2 { font-size: clamp(1rem, 3svh, 1.4rem); }
   box-shadow: 0 4px 0 #c9b27c;
 }
 .keypad-letters button { min-height: clamp(2.6rem, 5.5svh, 3.6rem); font-size: clamp(1rem, 2.8svh, 1.5rem); }
+.keypad-letters.keypad-arabic { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.keypad-accents.keypad-marks { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.keypad-arabic button, .keypad-marks button { font-size: clamp(1.3rem, 3.6svh, 2.1rem); line-height: 1.8; }
 .keypad button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #c9b27c; }
 .keypad button:disabled { opacity: 0.5; }
 .next {
@@ -268,3 +271,4 @@ header h2 { font-size: clamp(1rem, 3svh, 1.4rem); }
 .err-list li b { color: var(--chalk-yellow); white-space: nowrap; }
 .err-list li.zero { opacity: 0.7; }
 .err-list li.zero b { color: #8ce99a; }
+.ar-big { display: block; font-size: clamp(3rem, 14svh, 6rem); line-height: 1.7; }

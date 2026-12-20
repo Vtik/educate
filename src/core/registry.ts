@@ -1,4 +1,6 @@
 import type { Exercise } from './exercise';
+import { arabicAlphabet, arabicSpelling, arabicUnscramble } from '../exercises/arabic';
+import { arabicDots, arabicFirstLetter, arabicForms, arabicLetterMemory, arabicLetterName } from '../exercises/arabic/learn';
 import { clock, oddOneOut } from '../exercises/choiceGames';
 import {
   determiner, fillSentence, HAS_IMAGES, letterCount, matchImage, memoryImages, mysteryWord, oddImage, oddWord, rhyme, sentenceOrder, sortImages, wordCategory,
@@ -70,6 +72,15 @@ export const exercises: Exercise<any>[] = [
   wordCategory,
   // images: only once images exist in data/images
   ...(HAS_IMAGES ? [matchImage, mysteryWord, memoryImages, oddImage, sortImages] : []),
+  // arabic
+  arabicLetterMemory,
+  arabicLetterName,
+  arabicFirstLetter,
+  arabicForms,
+  arabicDots,
+  arabicAlphabet,
+  arabicSpelling,
+  arabicUnscramble,
   // logic
   oddOneOut,
   oddWord,
