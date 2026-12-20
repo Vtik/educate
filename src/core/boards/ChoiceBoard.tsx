@@ -13,8 +13,8 @@ export interface ChoiceProblem {
   images?: (string | undefined)[];
   /** Index of the right option. */
   answer: number;
-  /** Options are Arabic: shown larger. */
-  arabic?: boolean;
+  /** Options are Arabic: shown larger ('marks' for lone diacritics, larger still). */
+  arabic?: boolean | 'marks';
 }
 
 /** Generic "tap the right option" board (one question). */
@@ -38,7 +38,7 @@ export function ChoiceBoard({ problem, bus }: BoardProps<ChoiceProblem>) {
     <div>
       <Message done={solved} prompt={problem.prompt} retry={wrong.length > 0} />
       {problem.visual && <div className="visual">{problem.visual}</div>}
-      <div className={`choices ${problem.arabic ? 'ar-choices' : ''}`}>
+      <div className={`choices ${problem.arabic ? 'ar-choices' : ''} ${problem.arabic === 'marks' ? 'ar-marks' : ''}`}>
         {problem.options.map((o, i) => (
           <button
             key={i}

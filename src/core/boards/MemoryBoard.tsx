@@ -6,7 +6,7 @@ import { fr } from '../strings.fr';
 export interface MemoryProblem {
   prompt: string;
   /** Two cards share the same `pair` id. */
-  cards: { pair: string; label: string; image?: string }[];
+  cards: { pair: string; label: string; image?: string; audio?: string }[];
 }
 
 /** Generic memory game: flip two cards, matching pairs stay up. */
@@ -25,6 +25,8 @@ export function MemoryBoard({ problem, bus }: BoardProps<MemoryProblem>) {
 
   const flip = (i: number) => {
     if (flipped.length >= 2 || flipped.includes(i) || matched.includes(cards[i].pair)) return;
+    // a sound card is heard when turned over
+    if (cards[i].audio) new Audio(cards[i].audio).play().catch(() => {});
     const f = [...flipped, i];
     setFlipped(f);
     if (f.length < 2) return;

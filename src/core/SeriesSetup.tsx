@@ -6,7 +6,9 @@ import { LENGTHS, loadOptions, type SeriesOptions } from './seriesSettings';
 import { fr } from './strings.fr';
 
 const LEVELS: Difficulty[] = ['easy', 'medium', 'hard'];
-const ALL_IDS = exercises.map((e) => e.id);
+// Reference exercises (no answer to give) cannot be part of a series.
+const playable = exercises.filter((e) => !e.reference);
+const ALL_IDS = playable.map((e) => e.id);
 
 interface SeriesSetupProps {
   onStart: (options: SeriesOptions) => void;
@@ -67,7 +69,7 @@ export function SeriesSetup({ onStart, onBack }: SeriesSetupProps) {
           </div>
           <div className="series-list">
             {categories.map((c) => {
-              const inCat = exercises.filter((e) => e.category === c.id);
+              const inCat = playable.filter((e) => e.category === c.id);
               if (!inCat.length) return null;
               const ids = inCat.map((e) => e.id);
               const all = ids.every((id) => opts.ids.includes(id));

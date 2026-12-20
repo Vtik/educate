@@ -22,6 +22,8 @@ export interface Exercise<P = unknown> {
   category: CategoryId;
   /** Emoji shown on the game card. */
   icon: string;
+  /** Something to look at, not to solve (no score, no effects): left out of series. */
+  reference?: boolean;
   generate(difficulty: Difficulty): P;
   Board: ComponentType<BoardProps<P>>;
 }

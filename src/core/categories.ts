@@ -8,6 +8,7 @@ export const categories = [
   { id: 'words', icon: '📖', label: 'Mots et phrases', color: '#fcc2d7' },
   { id: 'images', icon: '🖼️', label: 'Images', color: '#eebefa' },
   { id: 'arabic', icon: '🌙', label: 'Arabe', color: '#e5dbff' },
+  { id: 'pronunciation', icon: '🗣️', label: 'Prononciation arabe', color: '#ffd8a8' },
   { id: 'logic', icon: '🧩', label: 'Logique', color: '#d3f9d8' },
 ] as const;
 

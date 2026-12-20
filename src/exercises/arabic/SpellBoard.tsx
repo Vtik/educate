@@ -15,6 +15,8 @@ export interface ArabicSpell {
   audio?: string;
   /** Dictation: the word is only heard, the prompt says so. */
   listen?: boolean;
+  /** Replaces the default instruction. */
+  prompt?: string;
 }
 
 /** Type an Arabic word letter by letter; a letter's diacritics are typed right after it, in any order. */
@@ -57,7 +59,7 @@ export function SpellBoard({ problem, bus }: BoardProps<ArabicSpell>) {
           </span>
         ))}
       </div>
-      <Message done={done} prompt={problem.listen ? 'Écoute et écris le mot en arabe' : `Écris en arabe : « ${problem.fr} »`} retry={wrong} />
+      <Message done={done} prompt={problem.prompt ?? (problem.listen ? 'Écoute et écris le mot en arabe' : `Écris en arabe : « ${problem.fr} »`)} retry={wrong} />
       <KeyPad mode="arabic" onKey={onKey} disabled={done} />
     </div>
   );

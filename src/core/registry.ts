@@ -2,6 +2,8 @@ import type { Exercise } from './exercise';
 import { arabicAlphabet, arabicDictation, arabicSpelling, arabicUnscramble } from '../exercises/arabic';
 import { arabicListenFrench, arabicListenImage, arabicListenWord, HAS_AUDIO } from '../exercises/arabic/listen';
 import { arabicColors, arabicDots, arabicFirstLetter, arabicForms, arabicLetterMemory, arabicLetterName } from '../exercises/arabic/learn';
+import { findSound, soundLetter, soundMark, soundMemory, soundSyllable, soundTable, soundVowel, syllableDictation } from '../exercises/arabic/pronunciation';
+import { HAS_SYLLABLES } from '../exercises/arabic/syllables';
 import { blocks } from '../exercises/blocks';
 import { clock, oddOneOut } from '../exercises/choiceGames';
 import {
@@ -86,6 +88,8 @@ export const exercises: Exercise<any>[] = [
   arabicAlphabet,
   arabicSpelling,
   arabicUnscramble,
+  // arabic pronunciation
+  ...(HAS_SYLLABLES ? [soundTable, soundLetter, soundVowel, soundMark, soundSyllable, syllableDictation, findSound, soundMemory] : []),
   // logic
   oddOneOut,
   oddWord,

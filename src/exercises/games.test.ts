@@ -41,7 +41,7 @@ test('all registered games generate valid problems', () => {
         } else if ('cards' in p) {
           const m = p as MemoryProblem;
           for (const c of m.cards) expect(m.cards.filter((x) => x.pair === c.pair), ex.id).toHaveLength(2);
-        } else if (!['a', 'seconds', 'word', 'rounds', 'puzzle', 'half', 'digits'].some((k) => k in p)) {
+        } else if (!['a', 'seconds', 'word', 'rounds', 'puzzle', 'half', 'digits', 'syllables', 'sounds'].some((k) => k in p)) {
           throw new Error(`${ex.id}: unknown problem shape`);
         }
       }
@@ -258,4 +258,35 @@ test('arabic audio: every Arabic word has a sound file and the listening games g
     expect(ex, id).toBeDefined();
     for (const d of LEVELS) for (let i = 0; i < 200; i++) expect(() => ex.generate(d), `${id} ${d}`).not.toThrow();
   }
+});
+
+test('arabic pronunciation: 3 sounds per letter and the sound games generate valid problems', async () => {
+  const { SYLLABLES } = await import('./arabic/syllables');
+  const { ARABIC_ALPHABET } = await import('../core/arabic');
+  expect(SYLLABLES).toHaveLength(ARABIC_ALPHABET.length * 3);
+  expect(new Set(SYLLABLES.map((s) => s.audio)).size).toBe(SYLLABLES.length);
+  for (const id of ['soundTable', 'soundLetter', 'soundVowel', 'soundMark', 'soundSyllable', 'syllableDictation', 'findSound', 'soundMemory']) {
+    const ex = exercises.find((e) => e.id === id)!;
+    expect(ex, id).toBeDefined();
+    for (const d of LEVELS) for (let i = 0; i < 200; i++) expect(() => ex.generate(d), `${id} ${d}`).not.toThrow();
+  }
+  const find = exercises.find((e) => e.id === 'findSound')!;
+  for (const d of LEVELS) {
+    for (let i = 0; i < 100; i++) {
+      const p = find.generate(d) as { sounds: string[]; answer: number; text: string };
+      expect(new Set(p.sounds).size).toBe(p.sounds.length);
+      expect(SYLLABLES.find((s) => s.audio === p.sounds[p.answer])!.text).toBe(p.text);
+    }
+  }
+});
+
+test('reference exercises (the table of sounds) are left out of the series setup', async () => {
+  const { createElement } = await import('react');
+  const { renderToString } = await import('react-dom/server');
+  const { SeriesSetup } = await import('../core/SeriesSetup');
+  const noop = () => {};
+  const html = renderToString(createElement(SeriesSetup, { onStart: noop, onBack: noop }));
+  expect(exercises.find((e) => e.id === 'soundTable')!.reference).toBe(true);
+  expect(html).not.toContain('Le tableau des sons');
+  expect(html).toContain('Quelle lettre entends-tu');
 });
