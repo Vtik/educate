@@ -21,7 +21,7 @@ test('all registered games generate valid problems', () => {
         if ('questions' in p) {
           const q = p as QuizProblem;
           expect(q.questions.length, ex.id).toBeGreaterThan(0);
-          for (const x of q.questions) expect(x.answer, ex.id).toMatch(/^[0-9A-ZÀ-ÝŒ]+$/);
+          for (const x of q.questions) expect(x.answer, ex.id).toMatch(/^[0-9A-ZÀ-ÝŒ,]+$/);
         } else if ('solution' in p) {
           const s = p as SlotProblem;
           const left = [...s.tiles];
@@ -70,6 +70,42 @@ test('decompose accepts any pair adding up to the target, and only those', () =>
     expect(p.accept!([null, b], 0, a)).toBe(true);
     expect(p.accept!([b, null], 1, a)).toBe(true);
     for (const v of p.tiles) if (!p.solution.includes(v)) expect(p.accept!([null, null], 0, v), `${v} of ${t}`).toBe(false);
+  }
+});
+
+const toCents = (s: string) => Math.round(Number(s.replace(',', '.')) * 100);
+
+test('moneySum: the typed answer is the sum of the coins shown', () => {
+  const ex = exercises.find((e) => e.id === 'moneySum')!;
+  for (const d of LEVELS) {
+    for (let i = 0; i < 100; i++) {
+      for (const q of (ex.generate(d) as QuizProblem).questions) {
+        const parts = q.coins!;
+        expect(parts.length).toBeGreaterThan(1);
+        expect(toCents(q.answer)).toBe(parts.reduce((s, v) => s + v, 0));
+        if (d === 'easy') expect(q.answer).not.toContain(',');
+        if (d === 'hard') {
+          expect(parts.every((v) => v <= 5000)).toBe(true);
+          expect(parts.filter((v) => v < 100).reduce((s, v) => s + v, 0)).toBeGreaterThan(100);
+        }
+        expect(q.answer).toMatch(/^\d+(,\d\d)?$/);
+      }
+    }
+  }
+});
+
+test('makeChange: the change is the payment minus the price and is positive', () => {
+  const ex = exercises.find((e) => e.id === 'makeChange')!;
+  for (const d of LEVELS) {
+    for (let i = 0; i < 100; i++) {
+      for (const q of (ex.generate(d) as QuizProblem).questions) {
+        const price = toCents(q.tag!.match(/([\d,]+) €/)![1]);
+        const paid = Number(q.prompt!.match(/avec (\d+) €/)![1]) * 100;
+        expect(toCents(q.answer)).toBe(paid - price);
+        expect(paid - price).toBeGreaterThan(0);
+        expect(q.answer).toMatch(/^\d+(,\d\d)?$/);
+      }
+    }
   }
 });
 

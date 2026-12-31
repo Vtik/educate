@@ -13,6 +13,10 @@ export interface Question {
   answer: string;
   /** Emoji or text shown above the equation. */
   visual?: string;
+  /** Notes and coins in cents, drawn as a purse above the equation. */
+  coins?: number[];
+  /** Small label shown above the equation (e.g. an article and its price). */
+  tag?: string;
   /** Picture shown above the equation (URL). */
   image?: string;
   /** Instruction shown under the equation (default: "Combien ça fait ?"). */
@@ -22,7 +26,7 @@ export interface Question {
 export interface QuizProblem {
   questions: Question[];
   /** Pad to show: digits (default) or letters. */
-  keys?: 'digits' | 'letters';
+  keys?: 'digits' | 'money' | 'letters';
 }
 
 /** Answers can have several characters: 'partial' while typed is a prefix of the answer. */
@@ -78,6 +82,16 @@ export function QuizBoard({ problem, bus, header }: BoardProps<QuizProblem> & { 
       {header}
       {q.image && <img className="word-img" src={q.image} alt="" />}
       {q.visual && <div className="visual">{q.visual}</div>}
+      {q.tag && <div className="pricetag">{q.tag}</div>}
+      {q.coins && (
+        <div className="purse" role="img" aria-label="Billets et pièces">
+          {q.coins.map((c, i) => (
+            <span key={i} className={`coin v${c} ${c >= 500 ? 'note' : c >= 100 ? 'euro' : 'cent'}`}>
+              {c >= 100 ? `${c / 100} €` : c}
+            </span>
+          ))}
+        </div>
+      )}
       <div className={`eq ${pause === 'ko' ? 'wrong' : ''}`}>
         {[q.before, done ? q.answer : typed || '?', q.after].filter(Boolean).join(' ')}
       </div>

@@ -12,7 +12,7 @@ import {
 import { patterns, robot, whereIs } from '../exercises/logicGames';
 import { memory } from '../exercises/memory';
 import {
-  calendar, cents, euroCents, hundredsTensUnits, lengths, monthsOrder, splitNumber, timeUnits, unitChoice, weekDays,
+  calendar, cents, euroCents, hundredsTensUnits, lengths, makeChange, moneySum, monthsOrder, splitNumber, timeUnits, unitChoice, weekDays,
 } from '../exercises/measureGames';
 import { counting, doubleHalf, fillBlank, missingLetter, money, sequence } from '../exercises/quizGames';
 import { alphabet, compare, compose, decompose, ordering, syllables, unscramble } from '../exercises/slotGames';
@@ -59,6 +59,8 @@ export const exercises: Exercise<any>[] = [
   money,
   euroCents,
   cents,
+  moneySum,
+  makeChange,
   // letters
   alphabet,
   caseMatch,

@@ -122,7 +122,7 @@ header h2 { font-size: clamp(1rem, 3svh, 1.4rem); }
 /* keys look like cream paper tiles */
 .keypad { display: grid; gap: clamp(0.3rem, 0.9svh, 0.6rem); width: 100%; max-width: 26rem; margin: 0 auto; }
 .keypad-letters, .keypad-accents { max-width: 44rem; }
-.keypad-digits { max-width: 30rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.keypad-digits, .keypad-money { max-width: 30rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .keypad-digits button:last-child { grid-column: 2; }
 .keypad-letters { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 /* accents: 2 rows of 8 on a narrow board, one row of 16 when the board is wide enough for 44 px keys */
@@ -306,3 +306,18 @@ header h2 { font-size: clamp(1rem, 3svh, 1.4rem); }
 .sound-table button { font-size: clamp(1.8rem, 5.5svh, 3rem); line-height: 1.6; border: none; border-radius: 0.6rem; background: #fff3d0; box-shadow: 0 3px 0 #c9b27c; cursor: pointer; font-family: inherit; }
 .sound-table button.heard { background: #c0eb75; }
 .ar-marks .choice { font-size: clamp(3.5rem, 12svh, 6.5rem); line-height: 2.2; padding-inline: 1.2rem; }
+
+/* money: purse of notes and coins, price tag */
+.pricetag { width: fit-content; margin: 0.4rem auto 0; padding: 0.2rem 0.9rem; font-size: clamp(1.1rem, 3.2svh, 1.8rem); font-weight: bold; color: #333; background: #fff4d6; border-radius: 0.6rem; box-shadow: 0 3px 0 #c9b27c; }
+.purse { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(0.25rem, 1svh, 0.5rem); max-width: 30rem; margin: 0.4rem auto 0; }
+.coin { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; font-weight: bold; color: #3b2a12; border: 2px solid #00000040; box-shadow: 0 2px 0 #0004; font-size: clamp(0.7rem, 2svh, 1rem); }
+.coin.cent, .coin.euro { border-radius: 50%; }
+.coin.cent { width: clamp(1.8rem, 5svh, 2.6rem); height: clamp(1.8rem, 5svh, 2.6rem); background: #d9885a; }
+.coin.cent.v10, .coin.cent.v20, .coin.cent.v50 { background: #f2c14e; }
+.coin.cent.v5 { width: clamp(2rem, 5.6svh, 2.9rem); height: clamp(2rem, 5.6svh, 2.9rem); }
+.coin.cent.v50 { width: clamp(2.4rem, 6.4svh, 3.3rem); height: clamp(2.4rem, 6.4svh, 3.3rem); }
+.coin.euro { width: clamp(2.6rem, 7svh, 3.5rem); height: clamp(2.6rem, 7svh, 3.5rem); background: radial-gradient(circle, #f2c14e 55%, #dfe3e8 56%); font-size: clamp(0.8rem, 2.3svh, 1.1rem); }
+.coin.note { width: clamp(4.2rem, 11svh, 6rem); height: clamp(2.2rem, 5.8svh, 3.2rem); border-radius: 0.3rem; font-size: clamp(0.9rem, 2.6svh, 1.3rem); color: #fff; background: #868e96; }
+.coin.note.v1000 { background: #e03131; }
+.coin.note.v2000 { background: #1c7ed6; }
+.coin.note.v5000 { background: #f08c00; }

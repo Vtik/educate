@@ -124,6 +124,55 @@ export const cents = quiz('cents', 'Les centimes', '🪙', 'measures', (d: Diffi
   };
 });
 
+/** Amount in cents as typed by the child: "21,15", or "21" when there are no cents. */
+const euros = (c: number) => (c % 100 === 0 ? String(c / 100) : `${Math.floor(c / 100)},${String(c % 100).padStart(2, '0')}`);
+
+export const moneySum = quiz(
+  'moneySum',
+  'Compte ton argent',
+  '💰',
+  'measures',
+  (d) => {
+    const bigs = d === 'hard' ? [100, 200, 500, 1000, 2000, 5000] : [100, 200, 500, 1000, 2000];
+    const smalls = [1, 2, 5, 10, 20, 50];
+    const coins = d === 'easy' ? [] : Array.from({ length: d === 'medium' ? int(2, 3) : int(1, 2) }, () => pick(smalls));
+    // hard: the coins alone must add up to more than 1 €
+    while (d === 'hard' && (coins.length < 5 || coins.reduce((s, c) => s + c, 0) <= 100)) coins.push(pick(smalls));
+    const items = [...Array.from({ length: d === 'easy' ? int(2, 4) : d === 'medium' ? int(2, 3) : int(1, 2) }, () => pick(bigs)), ...coins].sort(
+      (a, b) => b - a,
+    );
+    return {
+      before: '',
+      after: '€',
+      coins: items,
+      answer: euros(items.reduce((s, c) => s + c, 0)),
+      prompt: 'Écris la somme en euros (ex : 21,15)',
+    };
+  },
+  'money',
+);
+
+const GOODS = ['🍬', '🎈', '📒', '✏️', '🍦', '🧸', '🍎', '🚗'];
+
+export const makeChange = quiz(
+  'makeChange',
+  'Rends la monnaie',
+  '🛒',
+  'measures',
+  (d) => {
+    const price = d === 'easy' ? int(1, 9) * 100 : d === 'medium' ? int(1, 15) * 100 + int(0, 9) * 10 : int(1, 40) * 100 + int(0, 19) * 5;
+    const paid = pick([500, 1000, 2000, 5000, 10000].filter((p) => p > price));
+    return {
+      before: '',
+      after: '€',
+      tag: `${pick(GOODS)} ${euros(price)} €`,
+      answer: euros(paid - price),
+      prompt: `Tu paies avec ${paid / 100} €. Combien te rend-on ?`,
+    };
+  },
+  'money',
+);
+
 // ---- Hundreds, tens, units ---------------------------------------------
 
 /** A number with 2 digits (easy) or 3 digits; hard sometimes has zero digits (407, 350, 400). */
