@@ -16,9 +16,11 @@ const run = (list: string[], count: number) => {
 
 // ---- Days, weeks, months ------------------------------------------------
 
-export const weekDays = slots('weekDays', 'Les jours de la semaine', '📅', 'time', (d) =>
-  problem({ prompt: 'Range les jours dans l\'ordre', solution: run(DAYS, d === 'easy' ? 4 : d === 'medium' ? 5 : 7) }),
-);
+export const weekDays = slots('weekDays', 'Les jours de la semaine', '📅', 'time', (d) => {
+  // the first day is given, the child places the ones that follow
+  const [first, ...solution] = run(DAYS, d === 'easy' ? 5 : d === 'medium' ? 6 : 7);
+  return problem({ prompt: 'Range les jours dans l\'ordre', before: `${first} ›`, separator: '›', solution });
+});
 
 export const monthsOrder = slots('monthsOrder', 'Les mois de l\'année', '🗓️', 'time', (d) => {
   const count = d === 'easy' ? 4 : d === 'medium' ? 6 : 8;

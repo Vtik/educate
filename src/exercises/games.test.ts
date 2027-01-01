@@ -109,6 +109,19 @@ test('makeChange: the change is the payment minus the price and is positive', ()
   }
 });
 
+test('weekDays: the first day is given and the others follow it', () => {
+  const ex = exercises.find((e) => e.id === 'weekDays')!;
+  const days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+  for (const d of LEVELS) {
+    for (let i = 0; i < 50; i++) {
+      const p = ex.generate(d) as SlotProblem;
+      const first = p.before!.replace(' ›', '');
+      expect(days).toContain(first);
+      p.solution.forEach((day, k) => expect(day).toBe(days[(days.indexOf(first) + 1 + k) % 7]));
+    }
+  }
+});
+
 test('blocks: target digits rebuild the number', () => {
   const b = exercises.find((e) => e.id === 'blocks')!;
   for (const d of LEVELS) {
