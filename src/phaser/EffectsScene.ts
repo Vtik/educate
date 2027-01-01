@@ -4,7 +4,7 @@ import { bus, Events } from '../core/eventBus';
 const COLORS = [0xff6b6b, 0xffa94d, 0xffd93d, 0x6bcb77, 0x4dabf7, 0xcc5de8];
 
 /**
- * Transparent effects layer drawn over the exercise area (the canvas is resized to it).
+ * Transparent effects layer drawn over the exercise area (the canvas is resized to it). One instance for the whole app (core/PhaserHost).
  * A star burst for each solved step, and a random celebration when the whole problem is solved.
  * The wobble for a wrong answer is done in CSS on the board (see PlayScreen).
  */
@@ -53,13 +53,18 @@ export class EffectsScene extends Phaser.Scene {
     };
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
     this.events.once(Phaser.Scenes.Events.DESTROY, off);
-    this.game.loop.sleep();
+
+    // Warm-up while the menu is shown: one invisible burst of each texture makes the GPU build its
+    // particle pipeline and upload the textures now, not on the child's first right answer.
+    for (const t of ['star', 'spark', 'confetti']) this.burst(this.w / 2, this.h / 2, t, 2, { alpha: 0, lifespan: 100 });
+    this.quietAt = performance.now() + 400;
   }
 
-  /** Runs the render loop for the next effect. */
-  private awake() {
+  /** Runs the render loop, then starts the effect once the tap itself has been painted. */
+  private play(effect: () => void) {
     this.quietAt = performance.now() + EffectsScene.EFFECT_MS;
     if (!this.game.loop.running) this.game.loop.wake();
+    requestAnimationFrame(() => setTimeout(effect, 0));
   }
 
   update() {
@@ -82,20 +87,16 @@ export class EffectsScene extends Phaser.Scene {
     this.time.delayedCall(1500, () => e.destroy());
   }
 
-  private onStep = () => {
-    this.awake();
-    this.burst(this.w / 2, this.h * 0.4, 'star', 14, { scale: { start: 0.9, end: 0 } });
-  };
+  private onStep = () => this.play(() => this.burst(this.w / 2, this.h * 0.4, 'star', 8, { scale: { start: 0.9, end: 0 } }));
 
-  // Random funny celebration when a whole problem is solved.
+  // Random celebration when a whole problem is solved.
   private onDone = () => {
-    this.awake();
     const celebrations = [this.starShower, this.confettiRain, this.rainbow, this.fireworks, this.balloons];
-    Phaser.Utils.Array.GetRandom(celebrations).call(this);
+    this.play(() => Phaser.Utils.Array.GetRandom(celebrations).call(this));
   };
 
   private starShower() {
-    this.burst(this.w / 2, this.h * 0.5, 'star', 60, { speed: { min: 150, max: 450 }, lifespan: 1400 });
+    this.burst(this.w / 2, this.h * 0.5, 'star', 24, { speed: { min: 150, max: 450 }, lifespan: 1400 });
   }
 
   private confettiRain() {
@@ -105,7 +106,7 @@ export class EffectsScene extends Phaser.Scene {
       speedX: { min: -40, max: 40 },
       rotate: { min: 0, max: 360 },
       lifespan: 3000,
-      frequency: 20,
+      frequency: 60,
       color: COLORS,
     });
     this.time.delayedCall(1500, () => e.stop());
@@ -127,9 +128,9 @@ export class EffectsScene extends Phaser.Scene {
   }
 
   private fireworks() {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 4; i++) {
       this.time.delayedCall(i * 280, () =>
-        this.burst(Phaser.Math.Between(this.w * 0.1, this.w * 0.9), Phaser.Math.Between(this.h * 0.1, this.h * 0.55), 'spark', 36, {
+        this.burst(Phaser.Math.Between(this.w * 0.1, this.w * 0.9), Phaser.Math.Between(this.h * 0.1, this.h * 0.55), 'spark', 16, {
           tint: Phaser.Utils.Array.GetRandom(COLORS),
           gravityY: 150,
           lifespan: 900,
@@ -140,7 +141,7 @@ export class EffectsScene extends Phaser.Scene {
 
   /** Balloons float up; tap one to pop it, the rest pop by themselves at the top. The canvas takes taps only while balloons are up. */
   private balloons() {
-    const count = 8;
+    const count = 5;
     this.balloonsLeft += count;
     this.game.canvas.style.pointerEvents = 'auto';
     for (let i = 0; i < count; i++) {
@@ -170,7 +171,7 @@ export class EffectsScene extends Phaser.Scene {
 
   private popBalloon(b: Phaser.GameObjects.Container) {
     if (!b.active) return;
-    this.burst(b.x, b.y, 'spark', 18, { tint: b.getData('color'), speed: { min: 80, max: 240 }, gravityY: 150 });
+    this.burst(b.x, b.y, 'spark', 10, { tint: b.getData('color'), speed: { min: 80, max: 240 }, gravityY: 150 });
     this.tweens.killTweensOf(b);
     b.destroy();
     if (--this.balloonsLeft <= 0) this.game.canvas.style.pointerEvents = 'none';
