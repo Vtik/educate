@@ -1,16 +1,22 @@
-import { useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { Events } from '../../core/eventBus';
 import type { BoardProps } from '../../core/exercise';
 import { Message } from '../../core/boards/Message';
 import { KeyPad } from '../../core/KeyPad';
 import { fr } from '../../core/strings.fr';
-import { type ColumnProblem, solveColumns } from './logic';
+import { type ColumnProblem, type ColumnSeries, solveColumns } from './logic';
 import { frAddition as t } from './strings.fr';
 
 const digitAt = (n: number, i: number) => (10 ** i <= n ? String(Math.floor(n / 10 ** i) % 10) : '');
 
 /** Column-by-column board shared by the posed addition and subtraction. */
-export function Board({ problem, bus }: BoardProps<ColumnProblem>) {
+function ColumnBoard({
+  problem,
+  bus,
+  final,
+  onDone,
+  progress,
+}: BoardProps<ColumnProblem> & { final: boolean; onDone: () => void; progress: ReactNode }) {
   const cols = useMemo(() => solveColumns(problem), [problem]);
   const [step, setStep] = useState(0); // active column, 0 = ones
   const [hint, setHint] = useState('');
@@ -23,7 +29,10 @@ export function Board({ problem, bus }: BoardProps<ColumnProblem>) {
       setStep(step + 1);
       setHint('');
       bus.emit(Events.StepSolved);
-      if (step + 1 === cols.length) bus.emit(Events.ProblemSolved);
+      if (step + 1 === cols.length) {
+        if (final) bus.emit(Events.ProblemSolved);
+        onDone();
+      }
     } else {
       setHint(fr.retry);
       bus.emit(Events.WrongAnswer);
@@ -76,8 +85,40 @@ export function Board({ problem, bus }: BoardProps<ColumnProblem>) {
         ))}
       </div>
 
+      {progress}
       <Message done={done} prompt={t.prompt(t.columns[step])} retry={!!hint} />
       <KeyPad mode="digits" onKey={onKey} disabled={done} />
     </div>
   );
+}
+
+const PAUSE_MS = 700;
+
+/** A series of column calculations: the finished one stays visible for a moment, then the next comes. */
+export function Board({ problem, bus }: BoardProps<ColumnSeries>) {
+  const { items } = problem;
+  const [idx, setIdx] = useState(0);
+  const [solved, setSolved] = useState(false);
+  const answered = idx + (solved ? 1 : 0);
+  const final = idx === items.length - 1;
+
+  useEffect(() => {
+    if (!solved || final) return;
+    const id = setTimeout(() => {
+      setIdx((i) => i + 1);
+      setSolved(false);
+    }, PAUSE_MS);
+    return () => clearTimeout(id);
+  }, [solved, final]);
+
+  // same place as the other typed-answer games: between the calculation and the instruction
+  const dots = (
+    <div className="dots" aria-hidden="true">
+      {items.map((_, i) => (
+        <span key={i} className={i < answered ? 'dot on' : 'dot'} />
+      ))}
+    </div>
+  );
+
+  return <ColumnBoard key={idx} problem={items[idx]} bus={bus} final={final} onDone={() => setSolved(true)} progress={dots} />;
 }

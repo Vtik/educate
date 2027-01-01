@@ -7,7 +7,12 @@ export interface ColumnProblem {
   b: number;
   op: Op;
 }
-export type AdditionProblem = ColumnProblem;
+/** One exercise = a series of calculations, like the other typed-answer games. */
+export interface ColumnSeries {
+  items: ColumnProblem[];
+}
+
+export const QUESTIONS = 5;
 
 export interface Column {
   /** Expected answer digit for this column. */
@@ -83,3 +88,7 @@ export function generateSubtraction(difficulty: Difficulty): ColumnProblem {
     return p;
   }
 }
+
+export const series = (make: (d: Difficulty) => ColumnProblem) => (d: Difficulty): ColumnSeries => ({
+  items: Array.from({ length: QUESTIONS }, () => make(d)),
+});

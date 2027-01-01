@@ -41,7 +41,7 @@ test('all registered games generate valid problems', () => {
         } else if ('cards' in p) {
           const m = p as MemoryProblem;
           for (const c of m.cards) expect(m.cards.filter((x) => x.pair === c.pair), ex.id).toHaveLength(2);
-        } else if (!['a', 'seconds', 'word', 'rounds', 'puzzle', 'half', 'digits', 'syllables', 'sounds'].some((k) => k in p)) {
+        } else if (!['items', 'seconds', 'word', 'rounds', 'puzzle', 'half', 'digits', 'syllables', 'sounds'].some((k) => k in p)) {
           throw new Error(`${ex.id}: unknown problem shape`);
         }
       }
@@ -106,6 +106,13 @@ test('makeChange: the change is the payment minus the price and is positive', ()
         expect(q.answer).toMatch(/^\d+(,\d\d)?$/);
       }
     }
+  }
+});
+
+test('posed addition and subtraction: 5 calculations per problem', () => {
+  for (const id of ['addition', 'subtraction']) {
+    const ex = exercises.find((e) => e.id === id)!;
+    for (const d of LEVELS) expect((ex.generate(d) as { items: unknown[] }).items, `${id} ${d}`).toHaveLength(5);
   }
 });
 
