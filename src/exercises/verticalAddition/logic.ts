@@ -48,7 +48,7 @@ export const countCarries = (p: ColumnProblem) => solveColumns(p).filter((c) => 
 const rnd = (min: number, max: number) => min + Math.floor(Math.random() * (max - min + 1));
 
 /**
- * easy: 2 digits, no carry. medium: 2 or 3 digits. hard: 3 digits, at least 2 carries.
+ * easy: 2 digits, no carry. medium: 2 or 3 digits. hard: 3 digits, at least 2 carries. The sum never exceeds 999.
  */
 export function generate(difficulty: Difficulty): ColumnProblem {
   const make = (): ColumnProblem => {
@@ -60,6 +60,7 @@ export function generate(difficulty: Difficulty): ColumnProblem {
   // Rejection sampling; acceptance rates are high so this ends in a few tries.
   for (;;) {
     const p = make();
+    if (p.a + p.b > 999) continue;
     if (difficulty === 'easy' && countCarries(p) !== 0) continue;
     if (difficulty === 'hard' && countCarries(p) < 2) continue;
     return p;

@@ -30,6 +30,15 @@ test('difficulty rules hold', () => {
   }
 });
 
+test('addition results never exceed three digits', () => {
+  for (const d of ['easy', 'medium', 'hard'] as const) {
+    for (let i = 0; i < 500; i++) {
+      const p = generate(d);
+      expect(p.a + p.b, ` + ${p.b}`).toBeLessThanOrEqual(999);
+    }
+  }
+});
+
 test('subtraction results are positive and keep the digit count of a', () => {
   for (let i = 0; i < 200; i++) {
     const p = generateSubtraction('medium');
