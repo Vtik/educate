@@ -14,3 +14,7 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+// Phaser (~1.2 MB) is fetched and parsed while the child looks at the menu, not when the first game opens.
+const whenIdle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 1500));
+whenIdle(() => void import('./core/PhaserHost'));

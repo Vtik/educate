@@ -10,6 +10,10 @@ const COLORS = [0xff6b6b, 0xffa94d, 0xffd93d, 0x6bcb77, 0x4dabf7, 0xcc5de8];
  */
 export class EffectsScene extends Phaser.Scene {
   private balloonsLeft = 0;
+  /** The render loop sleeps while nothing is animating, so an idle exercise costs no frame at all. */
+  private quietAt = 0;
+  /** Longest effect (confetti) lasts 4.5 s. */
+  private static readonly EFFECT_MS = 5000;
 
   constructor() {
     super('effects');
@@ -49,6 +53,18 @@ export class EffectsScene extends Phaser.Scene {
     };
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
     this.events.once(Phaser.Scenes.Events.DESTROY, off);
+    this.game.loop.sleep();
+  }
+
+  /** Runs the render loop for the next effect. */
+  private awake() {
+    this.quietAt = performance.now() + EffectsScene.EFFECT_MS;
+    if (!this.game.loop.running) this.game.loop.wake();
+  }
+
+  update() {
+    // Phaser also wakes the loop on its own (focus, tab shown): it goes back to sleep once effects are over
+    if (this.balloonsLeft <= 0 && performance.now() > this.quietAt) this.game.loop.sleep();
   }
 
   /** Short-lived particle burst; the emitter removes itself. */
@@ -66,10 +82,14 @@ export class EffectsScene extends Phaser.Scene {
     this.time.delayedCall(1500, () => e.destroy());
   }
 
-  private onStep = () => this.burst(this.w / 2, this.h * 0.4, 'star', 14, { scale: { start: 0.9, end: 0 } });
+  private onStep = () => {
+    this.awake();
+    this.burst(this.w / 2, this.h * 0.4, 'star', 14, { scale: { start: 0.9, end: 0 } });
+  };
 
   // Random funny celebration when a whole problem is solved.
   private onDone = () => {
+    this.awake();
     const celebrations = [this.starShower, this.confettiRain, this.rainbow, this.fireworks, this.balloons];
     Phaser.Utils.Array.GetRandom(celebrations).call(this);
   };
@@ -154,5 +174,6 @@ export class EffectsScene extends Phaser.Scene {
     this.tweens.killTweensOf(b);
     b.destroy();
     if (--this.balloonsLeft <= 0) this.game.canvas.style.pointerEvents = 'none';
+    this.quietAt = Math.max(this.quietAt, performance.now() + 1500); // let the last burst finish
   }
 }
