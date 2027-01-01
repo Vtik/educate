@@ -7,6 +7,7 @@ import { SeriesScreen } from './SeriesScreen';
 import { SeriesSetup } from './SeriesSetup';
 import { type SeriesOptions, saveOptions } from './seriesSettings';
 import { fr } from './strings.fr';
+import { useTheme } from './theme';
 
 type Screen =
   | { name: 'categories' }
@@ -15,10 +16,11 @@ type Screen =
   | { name: 'seriesSetup' }
   | { name: 'series'; options: SeriesOptions };
 
-const SERIES_CARD = { id: 'series', icon: '🎯', label: fr.series.card, color: '#e5dbff' };
+const SERIES_CARD = { id: 'series', icon: '🎯', label: fr.series.card, color: '#e4e0f3' };
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'categories' });
+  const { theme, toggle } = useTheme();
 
   return (
     <main className="app">
@@ -72,6 +74,16 @@ export function App() {
           }}
         />
       )}
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={toggle}
+        aria-pressed={theme === 'dark'}
+        aria-label={theme === 'dark' ? fr.lightMode : fr.darkMode}
+        title={theme === 'dark' ? fr.lightMode : fr.darkMode}
+      >
+        {theme === 'dark' ? '☀' : '☾'}
+      </button>
     </main>
   );
 }

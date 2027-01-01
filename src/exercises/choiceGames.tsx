@@ -23,7 +23,7 @@ function Clock({ h, m }: { h: number; m: number }) {
   const hourAngle = (h % 12) * 30 + m * 0.5;
   return (
     <svg className="clock" viewBox="0 0 100 100" role="img" aria-label="Horloge">
-      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#a0713b" strokeWidth="5" />
+      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#2f4a8a" strokeWidth="4" />
       {[12, 3, 6, 9].map((n) => {
         const a = ((n % 12) * 30 * Math.PI) / 180;
         return (

@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import { bus, Events } from '../core/eventBus';
-import { fr } from '../core/strings.fr';
 
 const COLORS = [0xff6b6b, 0xffa94d, 0xffd93d, 0x6bcb77, 0x4dabf7, 0xcc5de8];
 
@@ -73,7 +72,6 @@ export class EffectsScene extends Phaser.Scene {
   private onDone = () => {
     const celebrations = [this.starShower, this.confettiRain, this.rainbow, this.fireworks, this.balloons];
     Phaser.Utils.Array.GetRandom(celebrations).call(this);
-    this.popWord();
   };
 
   private starShower() {
@@ -156,21 +154,5 @@ export class EffectsScene extends Phaser.Scene {
     this.tweens.killTweensOf(b);
     b.destroy();
     if (--this.balloonsLeft <= 0) this.game.canvas.style.pointerEvents = 'none';
-  }
-
-  private popWord() {
-    const txt = this.add
-      .text(this.w / 2, this.h * 0.18, Phaser.Utils.Array.GetRandom([...fr.cheers]), {
-        fontSize: `${Math.round(Math.min(64, Math.max(34, this.w / 9)))}px`,
-        fontStyle: 'bold',
-        color: '#e8590c',
-        stroke: '#ffffff',
-        strokeThickness: 8,
-      })
-      .setOrigin(0.5)
-      .setScale(0)
-      .setDepth(10);
-    this.tweens.add({ targets: txt, scale: 1, duration: 300, ease: 'Back.easeOut' });
-    this.tweens.add({ targets: txt, alpha: 0, delay: 1400, duration: 400, onComplete: () => txt.destroy() });
   }
 }

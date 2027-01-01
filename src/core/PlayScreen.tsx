@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ExerciseStage } from './ExerciseStage';
 import type { Difficulty, Exercise } from './exercise';
 import { fr } from './strings.fr';
+import { ScoreBar } from './ScoreBar';
 import { useScore } from './useScore';
 
 const LEVELS: Difficulty[] = ['easy', 'medium', 'hard'];
@@ -44,13 +45,7 @@ export function PlayScreen({ ex, onBack }: PlayScreenProps) {
             </button>
           ))}
         </div>
-        <div className="score">
-          <span className="ok">✅ {fr.correct} : {score.correct}</span>
-          <span className="ko">❌ {fr.wrong} : {score.wrong}</span>
-          <button type="button" className="link" onClick={score.reset}>
-            {fr.reset}
-          </button>
-        </div>
+        <ScoreBar streak={score.streak} correct={score.correct} wrong={score.wrong} onReset={score.reset} />
       </header>
       <ExerciseStage ex={ex} problem={round.problem} boardKey={round.n} onNext={() => next()} nextLabel={fr.next} />
     </div>

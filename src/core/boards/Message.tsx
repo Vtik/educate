@@ -1,9 +1,7 @@
-import { fr } from '../strings.fr';
-
 interface MessageProps {
-  /** The exercise is finished: "Bravo !" replaces the question. */
+  /** The exercise is finished (no retry colour any more). */
   done: boolean;
-  /** The question or instruction, always shown until the exercise is finished. */
+  /** The question or instruction, always shown. */
   prompt: string;
   /** True after a wrong answer: the question stays and is shown in red. */
   retry?: boolean;
@@ -13,7 +11,7 @@ interface MessageProps {
 export function Message({ done, prompt, retry }: MessageProps) {
   return (
     <p className={`message ${!done && retry ? 'wrong' : ''}`} aria-live="polite">
-      {done ? fr.bravo : prompt}
+      {prompt}
     </p>
   );
 }

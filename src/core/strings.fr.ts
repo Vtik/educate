@@ -9,8 +9,10 @@ export const fr = {
   correct: 'Bonnes réponses',
   wrong: 'Erreurs',
   reset: 'Réinitialiser',
-  bravo: 'Bravo ! 🎉',
-  cheers: ['Youpi !', 'Super !', 'Génial !', 'Waouh !', 'Champion !', 'Trop fort !', 'Bravo !'],
+  progress: 'Progression',
+  darkMode: 'Mode sombre',
+  lightMode: 'Mode clair',
+  streak: (n: number) => `${n} de suite`,
   retry: 'Essaie encore !',
   compute: 'Combien ça fait ?',
   series: {

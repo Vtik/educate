@@ -6,6 +6,7 @@ import { planSeries } from './series';
 import { loadMemory, type Memory, recordPlay, saveMemory, weightOf } from './seriesMemory';
 import type { SeriesOptions } from './seriesSettings';
 import { fr } from './strings.fr';
+import { ScoreBar } from './ScoreBar';
 import { useScore } from './useScore';
 
 interface SeriesScreenProps {
@@ -140,11 +141,7 @@ export function SeriesScreen({ options, onSettings, onHome }: SeriesScreenProps)
         <h2>
           {ex.icon} {ex.title}
         </h2>
-        <span className="levels">{t.counter(run.index + 1, run.plan.length)}</span>
-        <div className="score">
-          <span className="ok">✅ {score.correct}</span>
-          <span className="ko">❌ {score.wrong}</span>
-        </div>
+        <ScoreBar progress={{ value: run.index + (run.solved ? 1 : 0), max: run.plan.length, label: t.counter(run.index + 1, run.plan.length) }} streak={score.streak} correct={score.correct} wrong={score.wrong} />
       </header>
       <ExerciseStage
         ex={ex}
